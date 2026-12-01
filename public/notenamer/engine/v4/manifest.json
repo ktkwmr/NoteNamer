@@ -1,9 +1,9 @@
 {
- "version": "v3",
+ "version": "v4",
  "files": {
   "homr.zip": {
-   "size": 92530,
-   "sha256": "bc00963ccd853263"
+   "size": 94089,
+   "sha256": "2220909dd3ce10ce"
   },
   "models/decoder.onnx.part0": {
    "size": 25165824,
