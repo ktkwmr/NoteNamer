@@ -28,6 +28,7 @@
 | `nn_engaged` | `seconds`, `play_seconds` | ページが隠れたとき・閉じたとき。前回から、ページが見えていた秒数と音が鳴っていた秒数 |
 | `nn_open` | `via`（file / camera）, `kind`（image / pdf / xml / mxl / other、複数は `+`）, `files` | ファイルを選んだとき |
 | `nn_read` | `result`（ok / cancel / image / pdf / no-staff / unsupported / download / memory / render / xml / error）, `kind`, `files`, `pages`, `seconds`, `tempo`（テンポの取り方）, `system`（音名の書き方） | 読み取り（MusicXML を開くのも含む）が終わったとき |
+| `nn_nosound` | `reason`（interrupted / no-clock / stalled / create / start）, `times`（続けて何回目か） | ▶ で音が出なかった・止まったとき（`audioFailed`） |
 | `nn_export` | `type`（musicxml / print / png / share）, `result`（ok / share / file / link / copied / cancel / error）, `pages`, `system` | 印刷・画像の保存・共有・MusicXML の保存 |
 
 イベント名を足すときは `nn_` で始める（GA4 はドメインで 1 つなので、アプリで分けるため）。パラメーターの名前はほかのアプリと同じものを使い回す（GA4 のカスタム定義はディメンション・指標それぞれ 50 個まで）。
