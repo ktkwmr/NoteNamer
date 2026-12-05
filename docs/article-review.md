@@ -86,4 +86,4 @@ guide・faq・note-name-chart・reading-notes から「どれみ（ひらがな�
 
 1. 直す点があれば Claude に伝える（Claude が直して PR を更新 → もう一度確認）。
 2. 問題なければ「マージして」と伝える。マージ後、本番に反映されたかを Claude が確かめる。
-3. 公開後、Search Console でサイトマップを再送信する。
+3. 公開後、Search Console と Bing Webmaster Tools（Sitemaps）でサイトマップを再送信する。

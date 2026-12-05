@@ -145,7 +145,7 @@ ktkwmr/SheetMusicPlayer（コミット `c9bd5ee`）からコピーして作っ�
 | 17 | Zaraz + GA4（同意したときだけ） | ✅ | 2026-11-28 に実装（`docs/analytics.md`）。Configuration Rule の削除（17-13）と GA4 のカスタム定義の登録は済み（2026-12-05 にユーザーが確認） |
 | 12-1, 12-2 | Actions | ✅ | |
 | 13 | 公開直前の確認 | ✅ | 2026-11-10 に運営者が本番で確認（読み取り → 表示 → 再生、印刷・画像、404、sitemap、記事）。iPhone の印刷は 9-6 |
-| 14 | Search Console など | 👤 待ち | |
+| 14 | Search Console など | ⚠️ | Bing Webmaster Tools の Sitemaps に `/notenamer/sitemap.xml` があることを確認（2026-12-05）。Search Console は未記録 |
 | 15 | 広告 | 🚧 | 2026-11-29: AdSense のアカウント作成（パブリッシャー ID `pub-5703073140543525`、サイト `ktkwmr.com`）。アプリの画面にだけ `adsbygoogle.js` を入れ、CSP・プライバシーの説明を更新。広告の枠（他サイトの iframe）が COEP の下では出ないので COOP/COEP を外した（エンジンは 1 スレッドなので影響なし）。形式は自動広告のアンカー広告だけ（自前の固定枠は AdSense では PC の幅 300px 以下のみ、オートリフレッシュは禁止）。`ads.txt`・確認用の meta は `ktkwmr/ktkwmr.com`。審査待ち |
 
 ## このアプリで見つかった、ベースラインに足す候補
