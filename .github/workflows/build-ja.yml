@@ -1,6 +1,6 @@
 name: Build generated pages
 
-# Regenerates public/notenamer/ja/index.html from
+# Regenerates public/notenamer/ja/index.html and ko/index.html from
 # public/notenamer/index.html, and the info pages and
 # public/notenamer/sitemap.xml from scripts/pages/, then commits the changes.
 on:
@@ -9,6 +9,7 @@ on:
     paths:
       - "public/notenamer/index.html"
       - "public/notenamer/ja/index.html"
+      - "public/notenamer/ko/index.html"
       - "scripts/build-ja.mjs"
       - "scripts/build-pages.mjs"
       - "scripts/pages/**"
@@ -31,7 +32,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: Generate ja/index.html
+      - name: Generate ja/index.html and ko/index.html
         run: node scripts/build-ja.mjs
 
       - name: Generate pages and sitemap.xml
@@ -46,5 +47,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/notenamer
-          git commit -m "生成ページ（ja/index.html・情報ページ・sitemap.xml）を再生成"
+          git commit -m "生成ページ（ja/index.html・ko/index.html・情報ページ・sitemap.xml）を再生成"
           git push

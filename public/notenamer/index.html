@@ -15,6 +15,7 @@
   <link rel="canonical" href="https://ktkwmr.com/notenamer/" />
   <link rel="alternate" hreflang="en" href="https://ktkwmr.com/notenamer/" />
   <link rel="alternate" hreflang="ja" href="https://ktkwmr.com/notenamer/ja/" />
+  <link rel="alternate" hreflang="ko" href="https://ktkwmr.com/notenamer/ko/" />
   <link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/notenamer/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Note Namer" />
@@ -22,6 +23,7 @@
   <meta property="og:description" content="Photograph sheet music and get every note named (C D E, Do Re Mi, ドレミ, 도레미), ready to print or share. Free, no sign-up, and your music stays on your device." />
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:locale:alternate" content="ko_KR" />
   <meta property="og:url" content="https://ktkwmr.com/notenamer/" />
   <meta property="og:image" content="https://ktkwmr.com/notenamer/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -61,6 +63,8 @@
       --gl: max(var(--pad-x), env(safe-area-inset-left, 0px)); --gr: max(var(--pad-x), env(safe-area-inset-right, 0px));
     }
     @media (max-width: 900px) { :root { --pad-x: 16px; } }
+    /* Korean: Hangul fonts before the Japanese ones (Yu Gothic UI and Meiryo have no Hangul) */
+    :root:lang(ko) { --sans: "Segoe UI Variable Text", "Segoe UI", "Malgun Gothic", system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
     html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -625,7 +629,7 @@
 
   <script>
     (function () {
-      // ---------- English / Japanese ----------
+      // ---------- English / Japanese / Korean ----------
       const I18N = {
         en: {
           "settings": "Settings",
@@ -972,16 +976,192 @@
           "about.license": "© 2026 ktkwmr · <a href=\"https://github.com/ktkwmr/NoteNamer/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">GNU AGPL v3</a>（使用している楽譜認識 homr と同じライセンス）· <a href=\"/notenamer/ja/about/\" target=\"_blank\" rel=\"noopener\">運営者情報</a>",
           "close": "閉じる",
           "loading": "読み込み中…"
+        },
+        ko: {
+          "settings": "설정",
+          "intro": "악보를 사진으로 찍으면 모든 음표 아래에 계이름(도레미)을 적어 줍니다. 조표와 임시표의 ♯·♭도 반영하고, C D E·Do Re Mi·ドレミ 등 다른 표기도 고를 수 있습니다. 인쇄·저장·공유할 수 있습니다. 악보는 브라우저 안에서 읽으므로 업로드되지 않습니다. 무료, 회원 가입 없음.",
+          "open": "악보 열기",
+          "score": "악보",
+          "pick": "파일 선택",
+          "camera": "사진 찍기",
+          "names": "계이름",
+          "sys.katakana": "ドレミ (일본어 가타카나)",
+          "sys.letter": "C D E (영어)",
+          "sys.solfege": "Do Re Mi (고정도)",
+          "sys.korean": "도레미 (한국어)",
+          "sys.german": "C D E … H (독일식)",
+          "sys.cyrillic": "До Ре Ми (러시아어 등)",
+          "sys.movable-katakana": "ドレミ (이동도, 일본어)",
+          "sys.movable-solfege": "Do Re Mi (이동도)",
+          "sys.jianpu": "1 2 3 (숫자보)",
+          "sys.sargam": "Sa Re Ga (인도)",
+          "sys.fixed": "음이름 (C가 항상 도)",
+          "sys.movable": "조에 맞춤 (으뜸음이 도)",
+          "png.again": "이미지가 준비되었습니다. “이미지 저장”을 다시 눌러 주세요.",
+          "print.again": "페이지가 준비되었습니다. “인쇄”를 다시 눌러 주세요.",
+          "png.share": "“이미지 저장”을 고르면 {n}페이지를 사진에 저장할 수 있습니다.",
+          "drop": "또는 여기에 파일을 끌어다 놓기 · 이미지(JPEG, PNG 등), PDF, MusicXML",
+          "cancel": "취소",
+          "first": "처음 사진을 읽을 때만 인식 엔진(약 130MB)을 내려받습니다. 그다음부터는 바로 시작되며 오프라인에서도 쓸 수 있습니다.",
+          "tips": "<li>악보를 정면에서, 밝은 곳에서, 페이지 전체가 들어오게 찍어 주세요.</li>\n            <li>인쇄된 악보에 맞춰져 있습니다. 손으로 쓴 악보는 읽을 수 없습니다.</li>\n            <li>인식 결과에는 틀린 곳이 있을 수 있습니다. 들으면서 확인해 주세요.</li>",
+          "play": "재생",
+          "pause": "일시 정지",
+          "stop": "정지 (처음으로)",
+          "metro": "메트로놈",
+          "transpose": "조옮김",
+          "tr.down": "반음 내리기",
+          "tr.up": "반음 올리기",
+          "tr.val": "{n}",
+          "countin": "카운트인",
+          "title.aria": "제목",
+          "title.hint": "클릭해서 제목 바꾸기",
+          "title.default": "{date}의 악보",
+          "hist": "최근 악보",
+          "hist.clear": "기록 지우기",
+          "hist.confirm": "이 브라우저에서 최근 악보를 지울까요? 지금 열려 있는 악보는 남습니다.",
+          "hist.sub": "{date} · 음표 {n}개",
+          "act.print": "인쇄",
+          "act.png": "이미지 저장",
+          "act.share": "공유",
+          "act.xml": "MusicXML로 저장 (계이름 포함)",
+          "act.credit": "인쇄·저장한 페이지 아래에 “Note Namer로 만듦” 넣기",
+          "credit": "Note Namer로 만듦 · ktkwmr.com/notenamer",
+          "st.pages": "페이지를 만드는 중…",
+          "err.pages": "페이지를 만들 수 없었습니다. ({msg})",
+          "share.text": "계이름을 적은 악보: {title}",
+          "share.again": "이미지가 준비되었습니다. “공유”를 다시 눌러 주세요.",
+          "share.saved": "이미지를 저장했습니다. 메시지에 첨부해 주세요.",
+          "share.copied": "이미지를 저장하고 앱 링크를 복사했습니다.",
+          "png.saved": "이미지 {n}개를 저장했습니다.",
+          "bpm": "템포 (BPM)",
+          "bpm.m5": "템포 −5",
+          "bpm.p5": "템포 +5",
+          "bpm.slider": "템포 슬라이더",
+          "clear": "지우기",
+          "clear.confirm": "이 악보를 지울까요? 이 브라우저와 최근 악보에서도 지워집니다. 남겨 두려면 먼저 MusicXML로 저장해 주세요.",
+          "file.xml": "MusicXML",
+          "st.xml.open": "MusicXML 파일을 여는 중…",
+          "st.xml.done": "MusicXML 파일을 열었습니다.",
+          "err.xml": "이 MusicXML 파일은 열 수 없습니다. 파일이 손상되었거나 이 앱이 지원하지 않는 형식일 수 있습니다(partwise 형식의 MusicXML만 지원).",
+          "mode": "보기",
+          "mode.score": "악보",
+          "mode.edit": "편집",
+          "ed.area": "음표 편집기. 음표를 끌어서 옮기고, 오른쪽 끝을 끌어서 길이를 바꿉니다.",
+          "ed.hint": "음표를 <b>끌기</b>: 옮기기(위아래: 음 높이, 좌우: 위치) · <b>오른쪽 끝</b>을 끌기: 길이 · 빈 곳 <b>클릭</b>: 음표 추가 · <b>오른쪽 클릭</b>이나 <b>Delete</b>: 삭제 · 빈 곳에서 <b>끌기</b>: 여러 개 선택 · <b>↑↓</b> 음 높이(Shift: 옥타브) · <b>←→</b> 옮기기 · <b>Ctrl+Z</b> 실행 취소 · <b>휠</b> 스크롤(Shift: 가로), <b>Ctrl+휠</b>이나 <b>+ −</b> 확대·축소. 터치스크린에서는 빈 곳을 <b>끌어서</b> 스크롤, <b>두 손가락</b>으로 확대·축소, <b>길게 누른 뒤</b> 끌어서 여러 개 선택. 마디 번호를 누르면 마디를 추가·삭제하거나 도돌이표(|: :|)와 1번·2번 괄호를 정할 수 있습니다(다른 곳을 누르면 선택 해제). <b>!</b>가 붙은 마디는 읽을 때 박자가 맞지 않았던 마디이니 먼저 확인해 주세요.",
+          "ed.track": "보표",
+          "ed.grid": "격자",
+          "ed.grid.24": "4분음표",
+          "ed.grid.12": "8분음표",
+          "ed.grid.6": "16분음표",
+          "ed.grid.8": "8분음표 셋잇단",
+          "ed.transposed": "조옮김한 높이로 표시 ({n})",
+          "ed.undo": "실행 취소",
+          "ed.redo": "다시 실행",
+          "ed.measPick": "마디: 위의 번호를 클릭",
+          "ed.measSel": "{n}마디",
+          "ed.measCount": "추가할 마디 수",
+          "ed.measAdd": "뒤에 추가",
+          "ed.measDel": "삭제",
+          "ed.repStart": "도돌이 시작 (|:)",
+          "ed.repEnd": "도돌이 끝 (:|)",
+          "ed.ending1": "1번 괄호",
+          "ed.ending2": "2번 괄호",
+          "track.part": "파트 {n}",
+          "track.upper": "위",
+          "track.lower": "아래",
+          "track.only": "음표",
+          "empty": "여기에 악보가 표시되고, 모든 음표 아래에 계이름이 적힙니다.",
+          "keys": "<kbd>Space</kbd> 재생 / 일시 정지　<kbd>Home</kbd> 정지(처음으로)　<kbd>↑</kbd><kbd>↓</kbd> 템포 ±1(<kbd>Shift</kbd> ±5)　음표를 클릭하면 커서가 그곳으로 이동",
+          "foot": "악보는 이 기기에서 읽으며 업로드되지 않습니다. 최근 악보는 이 브라우저에 보관됩니다.",
+          "foot.fail": "이 브라우저에는 악보를 보관할 수 없습니다(시크릿 모드나 사이트 데이터 차단 설정을 확인해 주세요).",
+          "file.pages": "PDF · {n}페이지",
+          "file.page": "PDF · 1페이지",
+          "file.image": "이미지 · {w} × {h}",
+          "file.photo": "카메라 사진",
+          "file.spread": "두 페이지가 나란히 있어 한 페이지씩 읽습니다",
+          "file.saved": "마지막 악보 · 음표 {n}개",
+          "st.decode": "파일을 여는 중…",
+          "st.download": "인식 엔진을 내려받는 중 (처음 한 번만)",
+          "st.download.hint": "약 130MB. 다음부터는 바로 시작되며 오프라인에서도 쓸 수 있습니다.",
+          "st.start": "인식 엔진을 시작하는 중…",
+          "st.tempo": "빠르기말을 찾는 중…",
+          "st.segment": "보표와 음표를 찾는 중…",
+          "st.analyze": "보표와 음표를 정리하는 중…",
+          "st.staff": "보표를 읽는 중",
+          "st.xml": "악보를 쓰는 중…",
+          "st.render": "악보를 그리는 중…",
+          "st.page": "{n}페이지 중 {i}페이지",
+          "st.done": "{s}초 만에 읽었습니다",
+          "st.done.pages": "{n}페이지를 {s}초 만에 읽었습니다",
+          "err.type": "이 파일은 읽을 수 없습니다. 이미지(JPEG, PNG, WebP 등), PDF, MusicXML 파일을 골라 주세요.",
+          "err.image": "이 브라우저에서는 이 이미지를 열 수 없습니다. JPEG나 PNG로 저장한 뒤 다시 시도해 주세요.",
+          "err.pdf": "이 PDF는 열 수 없습니다. 파일이 손상되었거나 비밀번호로 보호되어 있을 수 있습니다.",
+          "err.nostaff": "보표나 음표를 찾지 못했습니다. 인쇄된 악보를 선명하게 찍은 사진이나 스캔을, 페이지 전체가 들어오게 사용해 주세요.",
+          "err.nostaff.page": "{i}페이지에서 보표를 찾지 못해 건너뛰었습니다.",
+          "warn.repeats": "도돌이표가 있는 악보입니다. 1번·2번 괄호는 읽을 때 빠지기 쉽습니다. 반복할 때 엉뚱한 마디가 연주되면 “편집”에서 정해 주세요(마디 번호를 누르기).",
+          "err.unsupported": "이 브라우저에서는 인식 엔진을 실행할 수 없습니다. 컴퓨터에서는 최신 Chrome이나 Edge, Android에서는 최신 Chrome, iPhone에서는 iOS 27.2 이상의 Safari를 사용해 주세요. (Firefox는 최신 버전으로 업데이트하면 작동할 수도 있습니다.)",
+          "err.download": "인식 엔진을 내려받지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.",
+          "err.memory": "브라우저의 메모리가 부족해졌습니다. 다른 탭을 닫거나, 더 작은 이미지나 더 적은 페이지로 시도해 주세요. ({msg})",
+          "err.recognize": "읽기에 실패했습니다. 다른 사진이나 파일로 시도해 주세요. ({msg})",
+          "err.render": "악보를 그리지 못했습니다. 인식이 잘못되었을 수 있습니다. 더 선명한 사진이나 스캔으로 시도해 주세요.",
+          "err.camera": "카메라를 쓸 수 없습니다. 이 사이트의 카메라 접근을 허용하거나, 파일을 골라 주세요.",
+          "err.license": "라이선스 정보를 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.",
+          "st.nosound": "소리가 나지 않았습니다. ▶를 다시 눌러 주세요.",
+          "st.audioWait": "소리를 준비하는 중…",
+          "st.audioStuck": "소리를 낼 수 없습니다. Safari를 완전히 종료(위로 밀어서 닫기)한 뒤 다시 열어 주세요. 페이지를 새로 고침하는 것만으로는 안 될 수 있습니다.",
+          "st.playWait": "악보를 준비하는 중… 준비되면 재생합니다.",
+          "st.noNotes": "재생할 음표가 없습니다.",
+          "st.noScore": "먼저 악보를 열어 주세요.",
+          "err.memory.pages": "여러 페이지를 한 번에 읽고 있었습니다. 목록에서 파일을 몇 개 지워 페이지 수를 줄인 뒤 다시 시도해 주세요.",
+          "pick.more": "파일 추가",
+          "q.count": "읽을 파일 · {n} / {max}",
+          "q.clear": "모두 삭제",
+          "q.hint": "그림을 누르면 크게 볼 수 있습니다. 손잡이를 끌면 순서를 바꿀 수 있습니다.",
+          "q.read": "악보 읽기",
+          "q.move": "{name} 옮기기 (화살표 키)",
+          "q.remove": "{name} 삭제",
+          "q.preview": "{name} 크게 보기",
+          "q.warn": "여러 페이지를 읽으면 한 페이지에 1분 정도 걸리고, 브라우저의 메모리가 부족해지는 등의 이유로 실패할 수 있습니다(휴대폰에서 더 그렇습니다). 실패하면 한 번에 읽는 페이지를 줄여 주세요.",
+          "q.full": "한 번에 읽을 수 있는 파일은 {max}개까지입니다. 나머지는 추가하지 않았습니다.",
+          "q.xml": "MusicXML 파일은 따로 열립니다. 그 파일만 골라 주세요.",
+          "file.multi": "파일 {n}개",
+          "file.pageCount": "{n}페이지",
+          "cam.hint": "악보를 평평하게 들고 화면 가득 담아 주세요.",
+          "cam.shoot": "촬영",
+          "menu.help": "사용법",
+          "menu.guides": "가이드",
+          "menu.guides.href": "/notenamer/guide/",
+          "menu.privacy": "개인정보",
+          "menu.about": "앱 정보",
+          "menu.apps": "다른 앱",
+          "rel.label": "관련 앱",
+          "rel.1.text": "합창 악보로 내 파트 연습하기",
+          "rel.1.href": "/partpracticeplayer/",
+          "rel.2.text": "코드 악보를 치기 쉬운 키로 조옮김",
+          "rel.2.href": "/chordtransposer/",
+          "home.url": "https://ktkwmr.com/",
+          "foot.meta": "<span>Note Namer · © 2026 ktkwmr</span>\n<a href=\"/notenamer/privacy/\" target=\"_blank\" rel=\"noopener\">개인정보 처리방침</a>\n<a href=\"/notenamer/about/\" target=\"_blank\" rel=\"noopener\">운영자 정보</a>\n<a href=\"#\" class=\"cookie-settings\">쿠키 설정</a>\n<a href=\"https://github.com/ktkwmr/NoteNamer\" target=\"_blank\" rel=\"noopener\">GitHub 소스 코드</a>\n<a href=\"https://github.com/ktkwmr/NoteNamer/issues\" target=\"_blank\" rel=\"noopener\">의견·문의</a>\n<a href=\"https://ktkwmr.com/\" target=\"_blank\" rel=\"noopener\">ktkwmr의 다른 앱</a>",
+          "foot.guidesTitle": "가이드",
+          "foot.guides": "<li><a href=\"/notenamer/guide/\" target=\"_blank\" rel=\"noopener\">Note Namer 사용법</a></li>\n<li><a href=\"/notenamer/note-name-chart/\" target=\"_blank\" rel=\"noopener\">계이름 대조표</a></li>\n<li><a href=\"/notenamer/reading-notes/\" target=\"_blank\" rel=\"noopener\">오선보의 음 읽는 법</a></li>\n<li><a href=\"/notenamer/sharps-and-flats/\" target=\"_blank\" rel=\"noopener\">♯·♭과 조표 읽는 법</a></li>\n<li><a href=\"/notenamer/faq/\" target=\"_blank\" rel=\"noopener\">자주 묻는 질문</a></li>\n<li><a href=\"/notenamer/photo-tips/\" target=\"_blank\" rel=\"noopener\">악보 촬영 요령</a></li>\n<li><a href=\"/notenamer/fix-errors/\" target=\"_blank\" rel=\"noopener\">인식 실수 고치는 법</a></li>",
+          "help.body": "<li><b>악보 열기</b> – 사진을 찍거나 이미지·PDF를 고른 뒤(왼쪽 패널에 끌어다 놓아도 됩니다) “악보 읽기”를 누릅니다. 파일은 12개까지 추가할 수 있고, 목록 순서대로 하나의 악보로 읽습니다(손잡이를 끌면 순서를 바꿀 수 있습니다). MusicXML 파일은 바로 열립니다. 악보를 열지 않았을 때는 견본(환희의 송가)을 보여 줍니다.</li>\n        <li><b>읽기 기다리기</b> – 처음에는 인식 엔진(약 130MB)을 내려받습니다. 읽기는 기기 성능에 따라 한 페이지에 10초~1분 정도 걸립니다.</li>\n        <li><b>계이름</b> – 모든 음표 아래에 계이름을 적습니다. 조표와 임시표의 ♯·♭도 반영합니다. 악보 위에서 표기를 고를 수 있습니다: 음이름(도레미, C D E, Do Re Mi, ドレミ, 독일식, До Ре Ми) 또는 조에 맞춘 이름(이동도, 1 2 3, Sa Re Ga). 화음은 위의 음부터 세로로 적고, 붙임줄로 이어진 뒤의 음에는 적지 않습니다.</li>\n        <li><b>들으며 확인</b> – ▶를 누르면 파란 커서가 오선 위를 움직이며 소리가 납니다. ❚❚는 일시 정지, ■는 정지하고 처음으로 돌아갑니다. 음표를 클릭하면 커서가 그곳으로 옮겨 갑니다. 템포는 −5 / +5, 숫자, 슬라이더로 바꿀 수 있습니다.</li>\n        <li><b>틀린 곳 고치기</b> – “편집”으로 바꾸면 음표가 네모로 표시됩니다. 위아래로 끌면 음 높이, 좌우로 끌면 위치, 오른쪽 끝을 끌면 길이가 바뀌고, 빈 곳을 클릭하면 추가, 오른쪽 클릭하면 삭제됩니다. 마디 번호를 클릭하면 마디 추가·삭제와 도돌이표·1번/2번 괄호도 정할 수 있습니다. “악보”로 돌아가면 고친 내용으로 오선보와 계이름을 다시 그립니다.</li>\n        <li><b>메트로놈·카운트인·조옮김</b> – 템포 아래의 버튼으로 메트로놈과 카운트인을 켜고, 반음씩 조옮김할 수 있습니다. 계이름도 조옮김한 높이로 적습니다.</li>\n        <li><b>인쇄·저장·공유</b> – 악보 아래의 “인쇄”(A4 페이지), “이미지 저장”(페이지마다 PNG), “공유”(휴대폰의 공유 메뉴로 이미지 보내기). 계이름을 넣은 MusicXML도 저장할 수 있습니다. 각 페이지 아래에는 작게 “Note Namer로 만듦”이 들어갑니다(같은 곳의 체크로 뺄 수 있습니다). 최근에 연 10곡은 “최근 악보”에 남습니다.</li>",
+          "help.more": "자세히: <a href=\"/notenamer/guide/\" target=\"_blank\" rel=\"noopener\">화면과 함께 보는 사용법</a> · <a href=\"/notenamer/photo-tips/\" target=\"_blank\" rel=\"noopener\">촬영 요령</a> · <a href=\"/notenamer/fix-errors/\" target=\"_blank\" rel=\"noopener\">인식 실수 고치는 법</a> · <a href=\"/notenamer/faq/\" target=\"_blank\" rel=\"noopener\">자주 묻는 질문</a>",
+          "privacy.body": "<li><b>악보는 기기 밖으로 나가지 않습니다</b> – 연 사진·이미지·PDF는 브라우저 안에서만 읽으며, 서버로 보내지 않습니다. 카메라로 찍은 사진도 저장하지 않습니다. 회원 가입은 없습니다.</li>\n        <li><b>브라우저에 저장하는 데이터</b> – 다시 열 수 있도록 최근에 연 악보(읽은 음표의 MusicXML)를 최대 10곡까지 제목·파일 이름·템포·조옮김 설정과 함께 브라우저 안에 저장합니다. “기록 지우기”로 지울 수 있습니다. 오프라인에서도 쓸 수 있도록 앱과 인식 엔진도 저장합니다. 브라우저 설정에서 이 사이트의 데이터를 삭제하면 지워집니다.</li>\n        <li><b>서버 로그와 페이지 조회 수</b> – 이 사이트는 Cloudflare로 제공됩니다. 운영과 보안을 위해 일반적인 접속 기록(IP 주소, 일시, 요청한 페이지나 파일 등)이 남습니다. Cloudflare Web Analytics로 쿠키를 쓰지 않고 페이지 조회 수(페이지 URL, 유입 경로, 브라우저 정보, 로딩 속도)를 집계합니다.</li>\n        <li><b>동의한 경우에만 Google 애널리틱스</b> – 쿠키 배너에서 “모두 동의”를 고른 경우에만, Google 애널리틱스(Cloudflare Zaraz를 통해 Cloudflare 서버에서 IP 주소 끝자리를 지우고 전송)로 앱 사용 방식(본 페이지와 시간, 누른 버튼과 바꾼 설정, 재생한 시간, 읽은 파일의 종류·개수·결과)을 기록합니다. 악보의 제목·파일 이름·내용은 보내지 않습니다. 선택은 페이지 아래의 “쿠키 설정”에서 바꿀 수 있습니다.</li>\n        <li><b>광고</b> – 앱 화면에 Google AdSense 광고를 표시합니다. Google 등 광고 사업자는 쿠키를 사용해 이 사이트나 다른 사이트의 방문 정보를 바탕으로 광고를 표시할 수 있습니다. 맞춤 광고는 <a href=\"https://adssettings.google.com/\" target=\"_blank\" rel=\"noopener\">Google 광고 설정</a>(또는 <a href=\"https://www.aboutads.info/\" target=\"_blank\" rel=\"noopener\">aboutads.info</a>)에서 끌 수 있습니다. 악보의 내용이 광고 사업자에게 보내지는 일은 없습니다.</li>\n        <li><b>문의</b> – 질문과 의견은 <a href=\"mailto:ktkwmrdev@gmail.com\">ktkwmrdev@gmail.com</a>이나 <a href=\"https://github.com/ktkwmr/NoteNamer/issues\" target=\"_blank\" rel=\"noopener\">GitHub Issues</a>로 보내 주세요.</li>\n        <li><b>자세히</b> – <a href=\"/notenamer/privacy/\" target=\"_blank\" rel=\"noopener\">개인정보 처리방침</a>과 <a href=\"/notenamer/about/\" target=\"_blank\" rel=\"noopener\">운영자 정보</a>를 보세요.</li>",
+          "about.license": "© 2026 ktkwmr · <a href=\"https://github.com/ktkwmr/NoteNamer/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">GNU AGPL v3</a> 라이선스(사용하는 악보 인식 homr와 같은 라이선스) · <a href=\"/notenamer/about/\" target=\"_blank\" rel=\"noopener\">운영자 정보</a>",
+          "close": "닫기",
+          "loading": "불러오는 중…"
         }
       };
 
       function detectLang() {
         const q = new URLSearchParams(location.search).get("lang");
-        if (q === "ja" || q === "en") return q;
+        const known = (l) => Object.prototype.hasOwnProperty.call(I18N, l || "");
+        if (known(q)) return q;
         const fixed = document.documentElement.dataset.pageLang;
-        if (fixed === "ja" || fixed === "en") return fixed;
+        if (known(fixed)) return fixed;
+        // The browser's first language: Japanese or Korean, otherwise English
         const first = (navigator.languages && navigator.languages[0]) || navigator.language || "";
-        return /^ja\b/i.test(first) ? "ja" : "en";
+        const m = /^(ja|ko)\b/i.exec(first);
+        return m ? m[1].toLowerCase() : "en";
       }
       const lang = detectLang();
       function t(key, vars) {
@@ -1071,10 +1251,10 @@
       } catch (e) {}
       function savePrefs() { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (e) {} }
       let NN = null;
-      // The system in use: the chosen one, or the default for the page's language (Japanese: ドレミ, otherwise C D E)
+      // The system in use: the chosen one, or the default for the page's language (Japanese: ドレミ, Korean: 도레미, otherwise C D E)
       function nameSystem() {
         if (prefs.system) return prefs.system;
-        return NN ? NN.defaultSystem(lang) : lang === "ja" ? "katakana" : "letter";
+        return NN ? NN.defaultSystem(lang) : lang === "ja" ? "katakana" : lang === "ko" ? "korean" : "letter";
       }
       // The names are lyrics: their height, and room between them so short notes do not run their names together.
       // Used for the score on screen and for the A4 pages (export-pages.mjs)
@@ -1727,7 +1907,7 @@
       async function showSample() {
         if (busy || state.xml) return;
         try {
-          const name = lang === "ja" ? "sample/ode-to-joy-ja.musicxml" : "sample/ode-to-joy.musicxml";
+          const name = lang === "en" ? "sample/ode-to-joy.musicxml" : "sample/ode-to-joy-" + lang + ".musicxml";
           const res = await fetch(new URL(name, document.baseURI));
           if (!res.ok) throw new Error("HTTP " + res.status);
           const r = await readMusicXml(new File([await res.text()], "sample.musicxml", { type: "application/xml" }), "xml");
@@ -2597,7 +2777,7 @@
         download(new Blob([await withNames(await exportXml())], { type: "application/vnd.recordare.musicxml+xml" }), fileBase() + ".musicxml");
         track("export", { type: "musicxml", result: "ok", system: nameSystem() });
       };
-      const appUrl = () => new URL(lang === "ja" ? "ja/" : "./", document.baseURI).href;
+      const appUrl = () => new URL(lang === "en" ? "./" : lang + "/", document.baseURI).href;
 
       // ---------- A4 pages: print, save as images, share (export-pages.mjs) ----------
       // The pages of the score as it is now are kept, so Share right after Save (or a second press of

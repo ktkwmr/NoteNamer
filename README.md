@@ -11,7 +11,7 @@ Take a photo of sheet music, or open an image or PDF, and hear it. The app reads
 
 楽譜を写真に撮るか、画像・PDFを開くと、その楽譜を再生できます。音符の読み取り（光学楽譜認識、[homr](https://github.com/liebharc/homr)）は**ブラウザの中で**行い、再生中は五線譜の上をカーソルが進みます。テンポは楽譜に書かれた値で始まり、再生中にも変えられます。
 
-**▶ https://ktkwmr.com/notenamer/** (日本語: https://ktkwmr.com/notenamer/ja/)
+**▶ https://ktkwmr.com/notenamer/** (日本語: https://ktkwmr.com/notenamer/ja/ · 한국어: https://ktkwmr.com/notenamer/ko/)
 
 > Tested on the latest Chrome and Edge on a computer, Safari on iPhone (iOS 27.2), and Chrome on Android. Newer Firefox and Safari on a Mac may also work but are untested (see [Requirements](#requirements--動作環境)).
 > 動作を確認しているのは PC の最新の Chrome・Edge、iPhone の Safari（iOS 27.2）、Android の Chrome です。新しい Firefox や Mac の Safari でも動く可能性がありますが、未確認です（[動作環境](#requirements--動作環境)）。
@@ -34,8 +34,8 @@ Take a photo of sheet music, or open an image or PDF, and hear it. The app reads
   練習モード：メトロノームと 1 小節のカウントイン、半音ずつの移調（±12。調号と ♯・♭ の付け方も合わせる）
 - **Fix mistakes in a piano-roll editor** (“Edit”): each note is a box — drag to change its pitch and timing, drag its right edge for the length, click to add, right-click or Delete to remove, select several by dragging, add or delete measures, undo / redo. Measures whose beats did not add up when read are marked. Going back to “Score” rebuilds the MusicXML and redraws the staff (lyrics, slurs, and articulations are not kept after an edit)
   ピアノロールの編集画面（「編集」）で間違いを直せる。音符を四角で表し、ドラッグで音の高さとタイミング、右端で長さ、クリックで追加、右クリックか Delete で削除、ドラッグでまとめて選択、小節の追加・削除、元に戻す／やり直し。読み取り時に拍が合わなかった小節には印を付ける。「楽譜」に戻ると MusicXML を作り直して五線譜を描き直す（編集すると歌詞・スラー・アーティキュレーションは消える）
-- **Recent scores**: the last 10 scores are kept in the browser (IndexedDB) with their title (from the MusicXML, or the date and time; click to rename), tempo, and transposition. Installable PWA. English / Japanese UI (`/notenamer/ja/` is always Japanese; `?lang=en` / `?lang=ja` override)
-  最近の楽譜：最近開いた 10 曲を、タイトル（MusicXML から、なければ日時。クリックで変更）・テンポ・移調と一緒にブラウザ（IndexedDB）に保存。ホーム画面に追加可能。英語・日本語の表示（`/notenamer/ja/` は常に日本語、`?lang=en` / `?lang=ja` で切り替え）
+- **Recent scores**: the last 10 scores are kept in the browser (IndexedDB) with their title (from the MusicXML, or the date and time; click to rename), tempo, and transposition. Installable PWA. English / Japanese / Korean UI (`/notenamer/ja/` is always Japanese and `/notenamer/ko/` always Korean; `?lang=en` / `?lang=ja` / `?lang=ko` override). In Korean, the default note names are 도레미; the articles and info pages are English and Japanese only
+  最近の楽譜：最近開いた 10 曲を、タイトル（MusicXML から、なければ日時。クリックで変更）・テンポ・移調と一緒にブラウザ（IndexedDB）に保存。ホーム画面に追加可能。英語・日本語・韓国語の表示（`/notenamer/ja/` は常に日本語、`/notenamer/ko/` は常に韓国語、`?lang=en` / `?lang=ja` / `?lang=ko` で切り替え）。韓国語の既定の音名は 도레미。記事と情報ページは英語・日本語だけ
 
 ## Requirements / 動作環境
 
@@ -106,6 +106,7 @@ public/
       pyodide/ ort/ models/ tesseract/ homr.zip manifest.json
     vendor/                     # OpenSheetMusicDisplay and PDF.js (copied by scripts/build-engine.py)
     ja/index.html               # Japanese page, generated from index.html (do not edit)
+    ko/index.html               # Korean page, generated from index.html (do not edit)
     guide/ note-name-chart/ reading-notes/ sharps-and-flats/ faq/ photo-tips/ fix-errors/
                                 # guide articles, generated from scripts/pages/ (do not edit)
     guide/img/                  # screenshots and sample pictures for the articles (scripts/render-guide-images.mjs)
@@ -172,20 +173,20 @@ The app is served with Cloudflare Workers static assets. With Workers Builds con
 
 Edit only `public/notenamer/index.html`, `omr-worker.mjs`, `score-model.mjs`, `editor.mjs`, `sw.js`, `engine/python/`, and `scripts/`. These files are generated and must not be edited by hand:
 
-- `public/notenamer/ja/index.html` – from `index.html` (Japanese `<head>` in `scripts/build-ja.mjs`, UI text from `I18N.ja`)
+- `public/notenamer/ja/index.html`, `ko/index.html` – from `index.html` (Japanese and Korean `<head>` in `scripts/build-ja.mjs`, UI text from `I18N.ja` / `I18N.ko`)
 - the guide articles, `about/`, `privacy/`, their `ja/` versions, and `sitemap.xml` – from `scripts/pages/`
 - `guide/img/` and `scripts/pages/data/photo-results.json` – from `scripts/render-guide-images.mjs`
 - `engine/<version>/`, `vendor/`, `THIRD_PARTY_LICENSES.md` – from `scripts/build-engine.py`
 
 ```sh
-node scripts/build-ja.mjs             # regenerate ja/index.html
+node scripts/build-ja.mjs             # regenerate ja/index.html and ko/index.html
 node scripts/build-pages.mjs          # regenerate the articles, info pages, and sitemap.xml
 node scripts/build-ja.mjs --check     # exit 1 if out of date (same for build-pages.mjs)
 python3 scripts/build-engine.py --check  # check that every engine file is present and under 25 MiB
 ```
 
 The first two run automatically on `wrangler deploy` / `wrangler dev` and on push to `main` (GitHub Actions).
-編集するのは `index.html`・`omr-worker.mjs`・`score-model.mjs`・`editor.mjs`・`sw.js`・`engine/python/`・`scripts/` だけです。日本語ページ・情報ページ・`sitemap.xml` は生成ファイル、`engine/`・`vendor/`・`THIRD_PARTY_LICENSES.md` は `scripts/build-engine.py` が作ります。
+編集するのは `index.html`・`omr-worker.mjs`・`score-model.mjs`・`editor.mjs`・`sw.js`・`engine/python/`・`scripts/` だけです。日本語・韓国語のページ・情報ページ・`sitemap.xml` は生成ファイル、`engine/`・`vendor/`・`THIRD_PARTY_LICENSES.md` は `scripts/build-engine.py` が作ります。
 
 ## Images / 画像
 

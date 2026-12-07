@@ -6,12 +6,21 @@
     <loc>https://ktkwmr.com/notenamer/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/notenamer/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/notenamer/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ktkwmr.com/notenamer/ko/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/notenamer/" />
   </url>
   <url>
     <loc>https://ktkwmr.com/notenamer/ja/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/notenamer/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/notenamer/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ktkwmr.com/notenamer/ko/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/notenamer/" />
+  </url>
+  <url>
+    <loc>https://ktkwmr.com/notenamer/ko/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/notenamer/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/notenamer/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ktkwmr.com/notenamer/ko/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/notenamer/" />
   </url>
   <url>

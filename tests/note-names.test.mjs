@@ -54,10 +54,12 @@ test("noteName: every system, natural and with accidentals", () => {
   assert.equal(NN.noteName("D", 0, "unknown"), "D", "an unknown system falls back to letters");
 });
 
-test("defaultSystem: Japanese → ドレミ (fixed Do), everything else → C D E", () => {
+test("defaultSystem: Japanese → ドレミ (fixed Do), Korean → 도레미, everything else → C D E", () => {
   assert.equal(NN.defaultSystem("ja"), "katakana");
   assert.equal(NN.defaultSystem("ja-JP"), "katakana");
-  for (const l of ["en-US", "ko-KR", "es-AR", "de", "ru", "zh-CN", "hi", ""]) assert.equal(NN.defaultSystem(l), "letter", l);
+  assert.equal(NN.defaultSystem("ko"), "korean");
+  assert.equal(NN.defaultSystem("ko-KR"), "korean");
+  for (const l of ["en-US", "es-AR", "de", "ru", "zh-CN", "hi", ""]) assert.equal(NN.defaultSystem(l), "letter", l);
 });
 
 test("key signatures: G major F♯ and F major B♭ come from <alter>", () => {

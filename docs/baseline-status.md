@@ -14,7 +14,7 @@ ktkwmr/SheetMusicPlayer（コミット `c9bd5ee`）からコピーして作っ�
 | ドメイン | `ktkwmr.com`（9 つ目のアプリ。§0 の **A**: 別 Worker + Route `ktkwmr.com/notenamer*`） |
 | リポジトリ | `ktkwmr/NoteNamer`（公開） |
 | 運営者・問い合わせ | ktkwmr / GitHub Issues |
-| 言語 | en（既定）+ ja（`/ja/`） |
+| 言語 | en（既定）+ ja（`/ja/`）+ ko（`/ko/`、アプリの画面だけ。2026-12-07） |
 | Web Analytics token | ほかのアプリと同じ |
 | ライセンス | **AGPL-3.0**（homr に合わせた。ベースラインの MIT とは異なる） |
 
@@ -66,8 +66,9 @@ ktkwmr/SheetMusicPlayer（コミット `c9bd5ee`）からコピーして作っ�
 | 4-1 | I18N と data-i18n | ✅ | |
 | 4-2 | 言語の決め方 | ✅ | |
 | 4-3 | 日本語ページの自動生成 | ✅ | |
-| 4-4 | 日本語の検索用タイトル・説明 | ✅ | `scripts/build-ja.mjs` の冒頭。「Note Namer – 楽譜にドレミを振る無料アプリ（写真・PDFから音名付きの楽譜）」（2026-11-10 運営者が了承） |
+| 4-4 | 日本語の検索用タイトル・説明 | ✅ | `scripts/build-ja.mjs` の冒頭。「Note Namer – 楽譜にドレミを振る無料アプリ（写真・PDFから音名付きの楽譜）」（2026-11-10 運営者が了承）。韓国語も同じ所（`PAGES.ko`） |
 | 4-5 | 和文の lang 固定 | — | 和文を表示する部分はない |
+| 4-6 | 3 言語目 | ✅ | 韓国語（`/ko/`）。アクセスの国別で韓国が上位にあるため（`docs/handoff.md`）。範囲はアプリの画面だけ（2026-12-07 運営者が決定）。記事・about・privacy は英語版へリンクする（「(영어)」の表記は付けない。運営者の判断）。`build-ja.mjs` が ja と ko を生成し、`I18N` の全言語のキーが `en` とそろっているかも確かめる |
 
 ## 5. SEO と SNS 表示
 
