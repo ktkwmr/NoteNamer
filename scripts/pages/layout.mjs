@@ -1,15 +1,17 @@
-// Shared HTML template for the guide and info pages (public/notenamer/<slug>/ and ja/<slug>/).
+// Shared HTML template for the guide and info pages (public/notenamer/<slug>/, ja/<slug>/, and ko/<slug>/).
 // Used by scripts/build-pages.mjs.
 
 export const ORIGIN = "https://ktkwmr.com";
-export const APP_PATH = { en: "/notenamer/", ja: "/notenamer/ja/" };
+// Every page is written in these languages (English is the default and x-default)
+export const LANGS = ["en", "ja", "ko"];
+export const APP_PATH = { en: "/notenamer/", ja: "/notenamer/ja/", ko: "/notenamer/ko/" };
 export const PUBLISHED = "2026-10-21";
 
 export const pagePath = (lang, slug) => APP_PATH[lang] + slug + "/";
 
 // A table that may be wider than a phone screen: edge shadows plus a hint shown on phones
 export const wideTable = (lang, table) =>
-  `<p class="scroll-hint" aria-hidden="true">${lang === "ja" ? "表は横にスクロールできます →" : "Scroll the table sideways →"}</p>
+  `<p class="scroll-hint" aria-hidden="true">${UI[lang].scrollHint}</p>
 <div class="table-wrap wide">
 ${table}
 </div>`;
@@ -20,8 +22,10 @@ export const escapeHtml = (s) =>
 const UI = {
   en: {
     locale: "en_US",
+    label: "English",
+    site: "Site",
+    scrollHint: "Scroll the table sideways →",
     openApp: "Open the app",
-    other: { lang: "ja", label: "日本語" },
     guides: "Guides",
     cta: "Hear your sheet music",
     ctaBody: "Take a photo of a score or open an image or PDF, and play it with a cursor that follows the staff. Free, no sign-up, and your music stays on your device.",
@@ -34,8 +38,10 @@ const UI = {
   },
   ja: {
     locale: "ja_JP",
+    label: "日本語",
+    site: "サイト",
+    scrollHint: "表は横にスクロールできます →",
     openApp: "アプリを開く",
-    other: { lang: "en", label: "English" },
     guides: "ガイド",
     cta: "楽譜を音で確かめる",
     ctaBody: "楽譜の写真や画像・PDFを読み取って、五線譜の上をカーソルが進みながら再生します。無料・登録不要、楽譜は端末の外に出ません。",
@@ -45,6 +51,22 @@ const UI = {
     feedback: "ご意見・ご質問",
     home: "ktkwmr のほかのアプリ",
     homeUrl: "https://ktkwmr.com/ja/",
+  },
+  ko: {
+    locale: "ko_KR",
+    label: "한국어",
+    site: "사이트",
+    scrollHint: "표는 옆으로 스크롤할 수 있습니다 →",
+    openApp: "앱 열기",
+    guides: "가이드",
+    cta: "악보에 계이름 달기",
+    ctaBody: "악보 사진이나 이미지·PDF를 읽어 모든 음표 아래에 계이름을 적고, 커서가 오선 위를 따라가며 재생합니다. 무료, 회원 가입 없음, 악보는 기기 밖으로 나가지 않습니다.",
+    footer: "Note Namer · © 2026 ktkwmr",
+    source: "GitHub 소스 코드",
+    cookies: "쿠키 설정",
+    feedback: "의견·문의",
+    home: "ktkwmr의 다른 앱",
+    homeUrl: "https://ktkwmr.com/",
   },
 };
 
@@ -65,6 +87,10 @@ const CSS = `
       --mono: "Cascadia Mono", "Consolas", "DejaVu Sans Mono", "MS Gothic", monospace;
       --sans: "Segoe UI Variable Text", "Segoe UI", "Yu Gothic UI", "Meiryo UI", "Meiryo", system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
     }
+    /* Korean: Hangul fonts before the Japanese ones (Yu Gothic UI and Meiryo have no Hangul) */
+    :root:lang(ko) { --sans: "Segoe UI Variable Text", "Segoe UI", "Malgun Gothic", system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+    /* Korean is not broken inside words */
+    :lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.75; -webkit-font-smoothing: antialiased; }
@@ -178,10 +204,9 @@ const CSS = `
 export function renderPage({ lang, page, pages, infoPages = [], body, jsonLd }) {
   const ui = UI[lang];
   const t = page[lang];
-  const otherLang = ui.other.lang;
+  const others = LANGS.filter((l) => l !== lang);
   const url = ORIGIN + pagePath(lang, page.slug);
   const enUrl = ORIGIN + pagePath("en", page.slug);
-  const jaUrl = ORIGIN + pagePath("ja", page.slug);
   const fullTitle = `${t.title} | Note Namer`;
 
   const nav = pages
@@ -203,15 +228,14 @@ export function renderPage({ lang, page, pages, infoPages = [], body, jsonLd }) 
   <title>${escapeHtml(fullTitle)}</title>
   <meta name="description" content="${escapeHtml(t.description)}" />
   <link rel="canonical" href="${url}" />
-  <link rel="alternate" hreflang="en" href="${enUrl}" />
-  <link rel="alternate" hreflang="ja" href="${jaUrl}" />
+${LANGS.map((l) => `  <link rel="alternate" hreflang="${l}" href="${ORIGIN + pagePath(l, page.slug)}" />`).join("\n")}
   <link rel="alternate" hreflang="x-default" href="${enUrl}" />
   <meta property="og:type" content="${page.info ? "website" : "article"}" />
   <meta property="og:site_name" content="Note Namer" />
   <meta property="og:title" content="${escapeHtml(t.title)}" />
   <meta property="og:description" content="${escapeHtml(t.description)}" />
   <meta property="og:locale" content="${ui.locale}" />
-  <meta property="og:locale:alternate" content="${UI[otherLang].locale}" />
+${others.map((l) => `  <meta property="og:locale:alternate" content="${UI[l].locale}" />`).join("\n")}
   <meta property="og:url" content="${url}" />
   <meta property="og:image" content="${ORIGIN}/notenamer/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -230,8 +254,8 @@ ${JSON.stringify(jsonLd, null, 2).replace(/</g, "\\u003c").replace(/^/gm, "  ")}
   <header class="site-head">
     <div class="inner">
       <a class="brand" href="${APP_PATH[lang]}">${MARK}<span>Note Namer</span></a>
-      <nav class="head-links" aria-label="${lang === "ja" ? "サイト" : "Site"}">
-        <a class="lang" href="${pagePath(otherLang, page.slug)}" hreflang="${otherLang}" lang="${otherLang}">${ui.other.label}</a>
+      <nav class="head-links" aria-label="${ui.site}">
+${others.map((l) => `        <a class="lang" href="${pagePath(l, page.slug)}" hreflang="${l}" lang="${l}">${UI[l].label}</a>`).join("\n")}
         <a class="btn" href="${APP_PATH[lang]}">${ui.openApp}</a>
       </nav>
     </div>

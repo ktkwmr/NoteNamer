@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Makes the pictures and measurements used by the guide articles (scripts/pages/*.mjs):
-//   public/notenamer/guide/img/*.webp   screenshots of the app (en / ja), a printed page, the sample score,
+//   public/notenamer/guide/img/*.webp   screenshots of the app (en / ja / ko), a printed page, the sample score,
 //                                       the notes of the treble and bass staves with their names, photo variants
 //   scripts/pages/data/photo-results.json      how well each photo variant was read (scripts/pages/photo-tips.mjs)
 //
@@ -11,8 +11,9 @@
 //
 // Requires Playwright (see scripts/render-og-image.mjs) and the app running with its headers:
 //   npx wrangler dev            (in another terminal)
-//   node scripts/render-guide-images.mjs [--base http://127.0.0.1:8787] [--only sheet|shots|photos]
-// (--only sheet makes the sample score and the staff pictures, which need no reading)
+//   node scripts/render-guide-images.mjs [--base http://127.0.0.1:8787] [--only sheet|shots|photos] [--lang en,ja,ko]
+// (--only sheet makes the sample score and the staff pictures, which need no reading;
+//  --lang makes the pictures of these languages only, for example --lang ko --only shots)
 // Each run uses a new browser profile (no cached engine or Tesseract data). Reading takes about a minute
 // per picture, so the whole run takes 10–20 minutes. Run it again when the app's look changes.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
@@ -26,6 +27,13 @@ const { chromium } = await import("playwright").catch(() => import("playwright-c
 const arg = (name, def) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : def; };
 const BASE = arg("--base", "http://127.0.0.1:8787").replace(/\/$/, "") + "/notenamer/";
 const ONLY = arg("--only", "");
+const LANGS = arg("--lang", "en,ja,ko").split(",");
+// For each language: the page, the default note names, the sample's file name, and the status texts to wait for
+const L10N = {
+  en: { path: "?lang=en", system: "letter", base: "ode-to-joy", missing: "ode-to-joy-missing-note" },
+  ja: { path: "ja/", system: "katakana", base: "歓喜の歌", missing: "歓喜の歌（4小節目に抜け）" },
+  ko: { path: "ko/", system: "korean", base: "환희의 송가", missing: "환희의 송가 (4마디에 빠진 음)" },
+};
 const IMG = fileURLToPath(new URL("../public/notenamer/guide/img/", import.meta.url));
 const DATA = fileURLToPath(new URL("./pages/data/", import.meta.url));
 mkdirSync(IMG, { recursive: true });
@@ -177,9 +185,9 @@ async function readInApp(page, name, buffer, mimeType, onStatus) {
       bar: !document.getElementById("statusBar").hidden,
       error: document.getElementById("error").hidden ? "" : document.getElementById("error").textContent,
     }));
-    if (onStatus && !shot && s.statusShown && /Reading the staves|段ごと/.test(s.status)) { shot = true; await onStatus(); }
+    if (onStatus && !shot && s.statusShown && /Reading the staves|段ごと|보표를 읽는 중/.test(s.status)) { shot = true; await onStatus(); }
     if (s.error) return { error: s.error };
-    if (s.statusShown && !s.bar && /\d/.test(s.status) && /Read in|読み取りました|read in/.test(s.status)) break;
+    if (s.statusShown && !s.bar && /\d/.test(s.status) && /Read in|読み取りました|read in|읽었습니다/.test(s.status)) break;
     if (Date.now() > deadline) throw new Error("timeout reading " + name);
     await page.waitForTimeout(500);
   }
@@ -197,16 +205,18 @@ const xml = sampleXml();
 const sheet = await renderSheet(page, xml);
 await webp(page, sheet, "sample-score.webp", { width: 900 });
 // The notes of the treble staff (middle C to high C) and of the bass staff (low C to middle C), with names
-for (const [lang, system] of [["en", "letter"], ["ja", "katakana"]]) {
+for (const lang of LANGS) {
+  const system = L10N[lang].system;
   await webp(page, await renderStrip(page, staffXml("treble", "C4", "C6", system), 1100), `staff-treble-${lang}.webp`, { width: 1100 });
   await webp(page, await renderStrip(page, staffXml("bass", "C2", "C4", system), 1100), `staff-bass-${lang}.webp`, { width: 1100 });
 }
 if (ONLY === "sheet") { await browser.close(); process.exit(0); }
 
-// ---------- Screenshots of the app (English and Japanese) ----------
+// ---------- Screenshots of the app (in each language) ----------
 async function shots(lang) {
+  const T = L10N[lang];
   const app = await context.newPage();
-  await app.goto(BASE + (lang === "ja" ? "ja/" : "?lang=en"));
+  await app.goto(BASE + T.path);
   // Start empty: no saved score and no recent scores (the English run leaves some)
   await app.evaluate(() => new Promise((resolve) => { localStorage.clear(); const r = indexedDB.deleteDatabase("notenamer-history"); r.onsuccess = r.onerror = r.onblocked = () => resolve(); }));
   await app.reload();
@@ -219,7 +229,7 @@ async function shots(lang) {
 
   const photo = await makeVariant(page, sheet, "clean");
   // The list of files to read: two photos added, numbered in the order chosen
-  const base = lang === "ja" ? "歓喜の歌" : "ode-to-joy";
+  const base = T.base;
   await app.setInputFiles("#fileInput", [
     { name: base + "-1.jpg", mimeType: "image/jpeg", buffer: photo },
     { name: base + "-2.jpg", mimeType: "image/jpeg", buffer: await makeVariant(page, sheet, "tilt") },
@@ -229,7 +239,7 @@ async function shots(lang) {
   await webp(app, await app.screenshot(), `app-list-${lang}.webp`, { width: 1280 });
   await app.click("#queueClear");
 
-  const r = await readInApp(app, lang === "ja" ? "歓喜の歌.jpg" : "ode-to-joy.jpg", photo, "image/jpeg", async () => {
+  const r = await readInApp(app, T.base + ".jpg", photo, "image/jpeg", async () => {
     await webp(app, await app.screenshot(), `app-reading-${lang}.webp`, { width: 1280 });
   });
   if (r.error) throw new Error(lang + ": " + r.error);
@@ -249,7 +259,7 @@ async function shots(lang) {
   const [dl] = await Promise.all([app.waitForEvent("download"), app.click("#actPng")]);
   const pagePng = readFileSync(await dl.path());
   await webp(page, pagePng, `page-${lang}.webp`, { width: 700 });
-  await app.goto(BASE + (lang === "ja" ? "ja/" : "?lang=en")); await app.waitForSelector("#fileBtn");
+  await app.goto(BASE + T.path); await app.waitForSelector("#fileBtn");
 
   // Transposed up 2 semitones (the buttons under the tempo): the names follow
   await app.evaluate(() => window.scrollTo(0, 0));
@@ -270,7 +280,7 @@ async function shots(lang) {
 
   // The editor, with a score where one note of measure 4 is missing (as if the reading had missed it)
   const broken = sampleXml({ drop: { measure: 3, note: 1 } });
-  await app.setInputFiles("#fileInput", { name: lang === "ja" ? "歓喜の歌（4小節目に抜け）.musicxml" : "ode-to-joy-missing-note.musicxml", mimeType: "application/xml", buffer: Buffer.from(broken) });
+  await app.setInputFiles("#fileInput", { name: T.missing + ".musicxml", mimeType: "application/xml", buffer: Buffer.from(broken) });
   await app.waitForFunction(() => /MusicXML/.test(document.getElementById("statusText").textContent) && !document.getElementById("status").hidden);
   await app.waitForTimeout(800);
   await app.click("#modeEdit");
@@ -310,6 +320,6 @@ async function photos() {
   console.log("Wrote scripts/pages/data/photo-results.json");
 }
 
-if (ONLY !== "photos") { await shots("en"); await shots("ja"); }
+if (ONLY !== "photos") for (const lang of LANGS) await shots(lang);
 if (ONLY !== "shots") await photos();
 await browser.close();
