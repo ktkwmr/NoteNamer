@@ -36,9 +36,10 @@ export const isMovable = (system) => !!(SYSTEMS[system] && SYSTEMS[system].movab
 const STEPS = "CDEFGAB";
 const ACCIDENTAL = { "-2": "𝄫", "-1": "♭", "0": "", "1": "♯", "2": "𝄪" };
 
-// The default system for the page's language: Japanese → ドレミ (katakana, fixed Do), otherwise C D E
+// The default system for the page's language: Japanese → ドレミ (katakana, fixed Do), Korean → 도레미, otherwise C D E
 export function defaultSystem(lang) {
-  return String(lang || "").toLowerCase().split(/[-_]/)[0] === "ja" ? "katakana" : "letter";
+  const l = String(lang || "").toLowerCase().split(/[-_]/)[0];
+  return l === "ja" ? "katakana" : l === "ko" ? "korean" : "letter";
 }
 
 // German names: the sharp or flat is part of the name (Cis, Es), and B is H; B flat is B
