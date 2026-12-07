@@ -17,7 +17,7 @@
 - 独自機能（読み取りエンジン・楽譜表示・再生・テンポ検出）の変更だけなら追記は不要。
 
 ## このアプリの値
-- スラッグ: `notenamer` / ドメイン: `ktkwmr.com` / 言語: en（既定）+ ja（`/ja/`）+ ko（`/ko/`、アプリの画面だけ。記事・about・privacy は英語版へリンク）
+- スラッグ: `notenamer` / ドメイン: `ktkwmr.com` / 言語: en（既定）+ ja（`/ja/`）+ ko（`/ko/`。記事・about・privacy も `/ko/<slug>/`。2026-12-07）
 - 運営者: ktkwmr / 問い合わせ: ktkwmrdev@gmail.com（公開用）・GitHub Issues
 - Cloudflare Web Analytics token: `5c53079cb9a64d819d1ca53e8533ca63`（ほかのアプリと同じサイト）
 - ホスティング: Cloudflare Workers 静的アセット。ドメインの 9 つ目のアプリなので、別 Worker に Route `ktkwmr.com/notenamer*` だけを割り当てる（ベースライン §0 の A）。
@@ -28,7 +28,7 @@
 ## ルール
 - 手で編集するのは `public/notenamer/index.html`・`omr-worker.mjs`・`score-model.mjs`・`fragments.mjs`・`note-names.mjs`・`export-pages.mjs`・`editor.mjs`・`sw.js`、`engine/python/`、`scripts/`。
   生成ファイルは編集しない:
-  - `public/notenamer/ja/index.html`・`ko/index.html`、記事と情報ページ（`guide/` など・`about/`・`privacy/` とその `ja/`）、`sitemap.xml`、見本の楽譜 `sample/ode-to-joy*.musicxml`（`scripts/sample-score.mjs`）→ `node scripts/build-ja.mjs`・`node scripts/build-pages.mjs`（`--check` で確認）
+  - `public/notenamer/ja/index.html`・`ko/index.html`、記事と情報ページ（`guide/` など・`about/`・`privacy/` とその `ja/`・`ko/`）、`sitemap.xml`、見本の楽譜 `sample/ode-to-joy*.musicxml`（`scripts/sample-score.mjs`）→ `node scripts/build-ja.mjs`・`node scripts/build-pages.mjs`（`--check` で確認）
   - `public/notenamer/guide/img/`、`scripts/pages/data/photo-results.json` → `node scripts/render-guide-images.mjs`（`npx wrangler dev` を起動してから。10〜20 分）
   - `public/notenamer/engine/<version>/`、`vendor/`、`THIRD_PARTY_LICENSES.md` → `python3 scripts/build-engine.py`（`--check` で確認。`engine/python/` だけを変えたときは `--homr-only` で `homr.zip` と manifest だけを作り直せる）
 - 画面の文言は `index.html` の `I18N`（en / ja / ko。キーは 3 言語でそろえる。`build-ja.mjs` が確かめる）に書き、要素には `data-i18n` / `data-i18n-html` / `data-i18n-attr` を付ける。JS で作る文言は `t()` を使う。子要素を持つ要素に `data-i18n` は付けない（`build-ja.mjs` が止まる）。
@@ -69,8 +69,8 @@
 - 利用状況の計測（Cloudflare Zaraz → GA4、同意バナーで同意した人だけ。ベースライン §17）: `usage-events.js`（ベースラインの雛形のコピー。タップ `nn_tap`・設定の変更 `nn_change`・滞在時間 `nn_engaged`）と、主な機能の `track()`（`index.html` の `addFilesNow()`・`openMusicXml()`・読み取り（Sheet Music Player の `smp_open`・`smp_read` と同じ）・再生・`printNow()`・`savePngs()`・`sharePngs()`・MusicXML の保存）。楽譜の内容（タイトル・ファイル名・音符・画像・エラーの本文）は送らない。イベントを足したら `docs/analytics.md` の表と GA4 のカスタム定義、送る内容を変えたらプライバシーの説明も直す。
 - 外部ホストを足したら `public/_headers` の CSP と、プライバシーの説明（`scripts/pages/privacy.mjs`、アプリ内の `privacy.body`、README）を同じ PR で直す。
 - トップページ（https://ktkwmr.com/）のアプリ一覧に、このアプリの名前・説明・特徴を載せる（`ktkwmr/ktkwmr.com` の `scripts/pages/home.mjs` の `APPS`。アイコンは `ICON`。`public/robots.txt` の `Sitemap:` 行も）。ガイド記事を追加・改名・削除したとき、アプリ名・説明・アイコンを変えたときは、`ktkwmr/ktkwmr.com` に `home.mjs` を直す PR を別に出す（ベースライン §2-16）。
-- アプリの下のフッター（`index.html` の `foot.guides`、英日）に記事の一覧を手で書いている（このアプリはアプリの下の説明に記事の一覧がないため。ベースライン §9-14）。記事を追加・改名・削除したら、ここも直す。
-- 記事（ガイド）は 7 本（`scripts/pages/` の `guide`・`note-name-chart`・`reading-notes`・`sharps-and-flats`・`faq`・`photo-tips`・`fix-errors`、一覧は README）。音名の表は `note-names.mjs` から、調号の表は計算で作る。五線の図（`staff-*.webp`）と印刷ページ（`page-*.webp`）も `render-guide-images.mjs` が作る（五線の図は `--only sheet`、読み取りなし）。記事の追加・変更は PR のプレビューで人間が内容を確認してからマージする（ベースライン §10-7、`docs/article-review.md`）。
+- アプリの下のフッター（`index.html` の `foot.guides`、英日韓）に記事の一覧を手で書いている（このアプリはアプリの下の説明に記事の一覧がないため。ベースライン §9-14）。記事を追加・改名・削除したら、ここも直す。
+- 記事（ガイド）は 7 本・英日韓（`scripts/pages/` の `guide`・`note-name-chart`・`reading-notes`・`sharps-and-flats`・`faq`・`photo-tips`・`fix-errors`、一覧は README）。音名の表は `note-names.mjs` から、調号の表は計算で作る。五線の図（`staff-*.webp`）と印刷ページ（`page-*.webp`）も `render-guide-images.mjs` が作る（五線の図は `--only sheet`、読み取りなし）。記事の追加・変更は PR のプレビューで人間が内容を確認してからマージする（ベースライン §10-7、`docs/article-review.md`）。
   - 記事の説明（ボタン名・手順・既定値）はアプリと合わせる。速度記号の表・既定のテンポ・一度に読み取れるファイル数（`MAX_FILES`）は `scripts/pages/parts.mjs` が `index.html` から読む。画面・文言・操作を変えたら、該当する記事と画面写真（`render-guide-images.mjs`）も直す。
   - `photo-tips` の表は実測値（`photo-results.json`）から作る。測り直して結果が本文と合わなくなると `build-pages.mjs` が止まるので、本文を直す。
   - 見本の楽譜は「歓喜の歌」（パブリックドメイン、`render-guide-images.mjs` で生成）。著作権のある曲・楽譜の画像は使わない。

@@ -11,14 +11,18 @@ const MAJOR_FLAT = [["C", 0], ["F", 0], ["B", -1], ["E", -1], ["A", -1], ["D", -
 const MINOR_SHARP = [["A", 0], ["E", 0], ["B", 0], ["F", 1], ["C", 1], ["G", 1], ["D", 1], ["A", 1]];
 const MINOR_FLAT = [["A", 0], ["D", 0], ["G", 0], ["C", 0], ["F", 0], ["B", -1], ["E", -1], ["A", -1]];
 const IROHA = { C: "ハ", D: "ニ", E: "ホ", F: "ヘ", G: "ト", A: "イ", B: "ロ" };
+const DARAMA = { C: "다", D: "라", E: "마", F: "바", G: "사", A: "가", B: "나" };
 
 const enKey = ([s, a], minor) => noteName(s, a, "letter") + (minor ? " minor" : " major");
 const jaKey = ([s, a], minor) => (a > 0 ? "嬰" : a < 0 ? "変" : "") + IROHA[s] + (minor ? "短調" : "長調");
+const koKey = ([s, a], minor) => (a > 0 ? "올림" : a < 0 ? "내림" : "") + DARAMA[s] + (minor ? "단조" : "장조");
 
 // Rows: number of sharps / flats, the notes it changes (as names), and the keys
 function keyTable(lang) {
   const L = lang === "ja"
     ? { sig: "調号", changed: "変わる音", major: "長調", minor: "短調", none: "なし", sharp: (n) => `♯ ${n} 個`, flat: (n) => `♭ ${n} 個`, sys: "katakana", key: jaKey }
+    : lang === "ko"
+    ? { sig: "조표", changed: "바뀌는 음", major: "장조", minor: "단조", none: "없음", sharp: (n) => `♯ ${n}개`, flat: (n) => `♭ ${n}개`, sys: "korean", key: koKey }
     : { sig: "Key signature", changed: "Notes it changes", major: "Major key", minor: "Minor key", none: "none", sharp: (n) => `${n} sharp${n > 1 ? "s" : ""}`, flat: (n) => `${n} flat${n > 1 ? "s" : ""}`, sys: "letter", key: enKey };
   const rows = [];
   for (const [kind, order, majors, minors] of [["sharp", SHARP_ORDER, MAJOR_SHARP, MINOR_SHARP], ["flat", FLAT_ORDER, MAJOR_FLAT, MINOR_FLAT]]) {
@@ -113,6 +117,45 @@ ${keyTable("ja")}
 
 <h2 id="app">Note Namer では</h2>
 <p>Note Namer は、調号・その小節の前の臨時記号・タイをすべて反映した高さで音名を書きます。ト長調の楽譜なら、ファはすべて「ファ♯」になります。移調すると調号も変わり、音名も新しい調に合わせて書き直します。調号そのものを読み違えると曲全体の音名が変わってしまうので、最初の段は元の楽譜と見比べてください（${link("ja", "fix-errors", "読み取りミスの見つけ方と直し方")}）。</p>
+`,
+  },
+  ko: {
+    title: "♯·♭과 조표 읽는 법: 계이름 붙이는 법과 조표 일람표",
+    heading: "♯·♭과 조표 읽는 법",
+    nav: "♯·♭과 조표 읽는 법",
+    description: "올림표(♯)·내림표(♭)·제자리표(♮)의 뜻과 임시표가 적용되는 범위, 조표 읽는 법. 모든 조표와 바뀌는 음·장조·단조 일람표 포함. 계이름을 붙일 때 주의할 점도.",
+    body: () => `
+<p class="lead">♯·♭은 음을 반음 바꾸는 기호이고, 각 줄 처음의 조표는 곡 전체에서 몇몇 음을 바꿉니다. 이것을 놓치고 계이름을 붙이면 많은 계이름이 틀리게 됩니다(예를 들어 사장조에서는 파가 모두 파♯). 이 페이지에서는 기호의 뜻과 어디까지 적용되는지의 규칙을 설명합니다.</p>
+
+<h2 id="signs">기호의 뜻</h2>
+<div class="table-wrap"><table class="text">
+<thead><tr><th scope="col">기호</th><th scope="col">이름</th><th scope="col">뜻</th><th scope="col">예</th></tr></thead>
+<tbody>
+<tr><th scope="row">♯</th><td>올림표 (샤프)</td><td>반음 올린다</td><td>파 → 파♯</td></tr>
+<tr><th scope="row">♭</th><td>내림표 (플랫)</td><td>반음 내린다</td><td>시 → 시♭</td></tr>
+<tr><th scope="row">♮</th><td>제자리표 (내추럴)</td><td>♯·♭을 취소한다(조표나 그 마디 앞쪽의 임시표)</td><td>파♯ → 파</td></tr>
+<tr><th scope="row">𝄪</th><td>겹올림표 (더블 샤프)</td><td>반음 두 개 올린다</td><td>파 → 파𝄪 (솔과 같은 높이)</td></tr>
+<tr><th scope="row">𝄫</th><td>겹내림표 (더블 플랫)</td><td>반음 두 개 내린다</td><td>시 → 시𝄫 (라와 같은 높이)</td></tr>
+</tbody></table></div>
+
+<h2 id="key-signature">조표</h2>
+<p>음자리표 바로 오른쪽에 있는 ♯·♭을 <b>조표</b>라고 합니다. 조표는 그 이름의 모든 음에, 어느 옥타브에서든, 어느 줄에서든, 다음에 조표가 바뀔 때까지 적용됩니다. 적는 순서는 정해져 있어서 ♯은 <b>파·도·솔·레·라·미·시</b>, ♭은 <b>시·미·라·레·솔·도·파</b> 순서입니다. ♯이 하나면 언제나 파♯, ♭이 둘이면 언제나 시♭과 미♭입니다.</p>
+${keyTable("ko")}
+<p class="cap">모든 조표와 바뀌는 음, 그 조표를 쓰는 장조·단조. 조 이름은 음이름(다라마)으로 적었습니다(다장조 = C장조).</p>
+<p>조를 알아보는 법: ♯ 조는 마지막 ♯의 반음 위 음이 장조의 으뜸음입니다(마지막이 파♯ → 사장조). ♭ 조는 끝에서 두 번째 ♭이 으뜸음입니다(시♭·미♭ → 내림나장조). ♭ 하나는 바장조입니다.</p>
+
+<h2 id="accidentals">임시표는 마디 끝까지</h2>
+<p>음표 앞에 적힌 ♯·♭·♮(<b>임시표</b>)은 그 마디가 끝날 때까지 같은 높이의 음에 적용됩니다. 세로줄(마디줄)을 넘으면 다시 조표대로 돌아갑니다. 틀리기 쉬운 것은 다음 두 가지입니다.</p>
+<ul>
+  <li><b>붙임줄</b>: 세로줄을 넘어 붙임줄로 이어진 음은 임시표가 그대로 유지됩니다. 다음 마디의 음은 같은 음을 늘이는 것일 뿐입니다.</li>
+  <li><b>확인용 임시표</b>: 다음 마디에 확인을 위해 (괄호를 쳐서) 같은 기호를 적는 악보도 있습니다. 뜻은 바뀌지 않습니다.</li>
+</ul>
+
+<h2 id="names">계이름 적는 법</h2>
+<p>계이름 뒤에 기호를 붙여 “파♯(파 샤프)”, “시♭(시 플랫)”처럼 적습니다. 한국어 음이름(다라마)에서는 ♯을 “올림”, ♭을 “내림”이라고 하여 파♯은 올림바, 시♭은 내림나입니다. 파♯과 솔♭은 피아노에서는 같은 건반이지만 적는 법이 다르며, 계이름은 악보에 적힌 대로 붙입니다. 다른 언어의 부르는 법은 ${link("ko", "note-name-chart", "계이름 대조표")}를 보세요.</p>
+
+<h2 id="app">Note Namer에서는</h2>
+<p>Note Namer는 조표·그 마디 앞쪽의 임시표·붙임줄을 모두 반영한 높이로 계이름을 적습니다. 사장조 악보라면 파는 모두 “파♯”이 됩니다. 조옮김하면 조표도 바뀌고, 계이름도 새 조에 맞춰 다시 적습니다. 조표 자체를 잘못 읽으면 곡 전체의 계이름이 바뀌므로, 첫 줄은 원래 악보와 비교해 보세요(${link("ko", "fix-errors", "인식 실수 찾는 법과 고치는 법")}).</p>
 `,
   },
 };
