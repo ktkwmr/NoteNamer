@@ -72,6 +72,7 @@
 - アプリの下のフッター（`index.html` の `foot.guides`、英日韓）に記事の一覧を手で書いている（このアプリはアプリの下の説明に記事の一覧がないため。ベースライン §9-14）。記事を追加・改名・削除したら、ここも直す。
 - 記事（ガイド）は 7 本・英日韓（`scripts/pages/` の `guide`・`note-name-chart`・`reading-notes`・`sharps-and-flats`・`faq`・`photo-tips`・`fix-errors`、一覧は README）。音名の表は `note-names.mjs` から、調号の表は計算で作る。五線の図（`staff-*.webp`）と印刷ページ（`page-*.webp`）も `render-guide-images.mjs` が作る（五線の図は `--only sheet`、読み取りなし）。記事の追加・変更は PR のプレビューで人間が内容を確認してからマージする（ベースライン §10-7、`docs/article-review.md`）。
   - 記事の説明（ボタン名・手順・既定値）はアプリと合わせる。速度記号の表・既定のテンポ・一度に読み取れるファイル数（`MAX_FILES`）は `scripts/pages/parts.mjs` が `index.html` から読む。画面・文言・操作を変えたら、該当する記事と画面写真（`render-guide-images.mjs`）も直す。
+  - `photo-tips`・`fix-errors` は Sheet Music Player の同じ記事とほぼ同じ文章なので、英日は canonical を Sheet Music Player の記事にし、hreflang を出さず、sitemap から外している（`sharedWith`、`layout.mjs`。ドメイン内の重複が AdSense の「有用性の低いコンテンツ」の一因になるため。2026-12-08）。韓国語はこのアプリだけなので自分の URL のまま。どちらかの記事を大きく書き換えてこのアプリ固有の内容にしたら、`sharedWith` を外す。
   - `photo-tips` の表は実測値（`photo-results.json`）から作る。測り直して結果が本文と合わなくなると `build-pages.mjs` が止まるので、本文を直す。
   - 見本の楽譜は「歓喜の歌」（パブリックドメイン、`render-guide-images.mjs` で生成）。著作権のある曲・楽譜の画像は使わない。
 - 作業はブランチ → PR → Cloudflare のプレビュービルド確認 → squash マージ。

@@ -3,6 +3,8 @@ import { shot, link } from "./parts.mjs";
 
 export default {
   slug: "fix-errors",
+  // The same article as Sheet Music Player's (see sharedWith in layout.mjs). Only Korean is Note Namer's own.
+  sharedWith: { app: "Sheet Music Player", paths: { en: "/sheetmusicplayer/fix-errors/", ja: "/sheetmusicplayer/ja/fix-errors/" } },
   published: "2026-10-24",
   en: {
     title: "How to Find and Fix Sheet Music Reading (OMR) Mistakes",

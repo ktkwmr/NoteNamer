@@ -129,48 +129,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/notenamer/faq/" />
   </url>
   <url>
-    <loc>https://ktkwmr.com/notenamer/photo-tips/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/notenamer/photo-tips/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/notenamer/ja/photo-tips/" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://ktkwmr.com/notenamer/ko/photo-tips/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/notenamer/photo-tips/" />
-  </url>
-  <url>
-    <loc>https://ktkwmr.com/notenamer/ja/photo-tips/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/notenamer/photo-tips/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/notenamer/ja/photo-tips/" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://ktkwmr.com/notenamer/ko/photo-tips/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/notenamer/photo-tips/" />
-  </url>
-  <url>
-    <loc>https://ktkwmr.com/notenamer/ko/photo-tips/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/notenamer/photo-tips/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/notenamer/ja/photo-tips/" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://ktkwmr.com/notenamer/ko/photo-tips/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/notenamer/photo-tips/" />
-  </url>
-  <url>
-    <loc>https://ktkwmr.com/notenamer/fix-errors/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/notenamer/fix-errors/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/notenamer/ja/fix-errors/" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://ktkwmr.com/notenamer/ko/fix-errors/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/notenamer/fix-errors/" />
-  </url>
-  <url>
-    <loc>https://ktkwmr.com/notenamer/ja/fix-errors/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/notenamer/fix-errors/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/notenamer/ja/fix-errors/" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://ktkwmr.com/notenamer/ko/fix-errors/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/notenamer/fix-errors/" />
-  </url>
-  <url>
-    <loc>https://ktkwmr.com/notenamer/ko/fix-errors/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/notenamer/fix-errors/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/notenamer/ja/fix-errors/" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://ktkwmr.com/notenamer/ko/fix-errors/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/notenamer/fix-errors/" />
-  </url>
-  <url>
     <loc>https://ktkwmr.com/notenamer/about/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/notenamer/about/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/notenamer/ja/about/" />
@@ -211,5 +169,11 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/notenamer/ja/privacy/" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://ktkwmr.com/notenamer/ko/privacy/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/notenamer/privacy/" />
+  </url>
+  <url>
+    <loc>https://ktkwmr.com/notenamer/ko/photo-tips/</loc>
+  </url>
+  <url>
+    <loc>https://ktkwmr.com/notenamer/ko/fix-errors/</loc>
   </url>
 </urlset>
