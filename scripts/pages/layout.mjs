@@ -200,6 +200,12 @@ const CSS = `
       .site-head, .site-foot, .cta { display: none; }
     }`;
 
+const SHARED_NOTE = {
+  en: (app, path) => `Note Namer reads scores with the same engine and editor as ${path ? `<a href="${path}">${app}</a>` : app}, so this guide is the same for both apps.`,
+  ja: (app, path) => `Note Namer は ${path ? `<a href="${path}">${app}</a>` : app} と同じ読み取りエンジン・編集画面を使っているため、この記事は両方のアプリに共通です。`,
+  ko: (app, path) => `Note Namer는 ${path ? `<a href="${path}">${app}</a>` : app}와 같은 인식 엔진과 편집 화면을 쓰므로, 이 글은 두 앱에 공통입니다.`,
+};
+
 // pages: [{ slug, [lang]: { nav } }] in footer order
 export function renderPage({ lang, page, pages, infoPages = [], body, jsonLd }) {
   const ui = UI[lang];
@@ -208,6 +214,9 @@ export function renderPage({ lang, page, pages, infoPages = [], body, jsonLd }) 
   const url = ORIGIN + pagePath(lang, page.slug);
   const enUrl = ORIGIN + pagePath("en", page.slug);
   const fullTitle = `${t.title} | Note Namer`;
+  // An article shared word for word with Sheet Music Player (same reading engine and editor): its canonical URL is the
+  // Sheet Music Player article, so search engines index one copy. Languages that app does not have keep their own URL.
+  const shared = page.sharedWith && page.sharedWith.paths[lang];
 
   const nav = pages
     .map((p) => {
@@ -227,9 +236,13 @@ export function renderPage({ lang, page, pages, infoPages = [], body, jsonLd }) 
   <link rel="apple-touch-icon" href="/notenamer/icons/apple-touch-icon.png" />
   <title>${escapeHtml(fullTitle)}</title>
   <meta name="description" content="${escapeHtml(t.description)}" />
-  <link rel="canonical" href="${url}" />
+  <link rel="canonical" href="${shared ? ORIGIN + shared : url}" />${
+    page.sharedWith
+      ? ""
+      : `
 ${LANGS.map((l) => `  <link rel="alternate" hreflang="${l}" href="${ORIGIN + pagePath(l, page.slug)}" />`).join("\n")}
-  <link rel="alternate" hreflang="x-default" href="${enUrl}" />
+  <link rel="alternate" hreflang="x-default" href="${enUrl}" />`
+  }
   <meta property="og:type" content="${page.info ? "website" : "article"}" />
   <meta property="og:site_name" content="Note Namer" />
   <meta property="og:title" content="${escapeHtml(t.title)}" />
@@ -263,7 +276,7 @@ ${others.map((l) => `        <a class="lang" href="${pagePath(l, page.slug)}" hr
   <main>
     <article>
       <h1>${escapeHtml(t.heading || t.title)}</h1>
-${body.trim()}
+${page.sharedWith ? `      <p class="note">${SHARED_NOTE[lang](page.sharedWith.app, shared || "")}</p>\n` : ""}${body.trim()}
     </article>
     <aside class="cta">
       <h2>${ui.cta}</h2>

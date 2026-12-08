@@ -44,7 +44,7 @@ export default {
 <p>The following data is saved in your browser's storage on your device. It is not sent to us.</p>
 <ul>
   <li><b>Recent scores:</b> for up to the last 10 scores you opened, the notes that were read (as MusicXML text), the title, the file name, the tempo, and the transposition, so you can open them again. The photo, image, or PDF itself is not saved. “Clear history” removes them.</li>
-  <li><b>App files and the reading engine:</b> the pages of this site you have opened and the reading engine (about 130 MB), so the app starts quickly and works offline.</li>
+  <li><b>App files and the reading engine:</b> the pages of this site you have opened and the reading engine (about 130 MB), so the app starts quickly.</li>
 </ul>
 <p>To delete this data, clear this site's data (site data, cookies, and storage for ktkwmr.com) in your browser settings.</p>
 
@@ -128,7 +128,7 @@ export default {
 <p>次のデータを、お使いの端末のブラウザ内に保存します。運営者に送られることはありません。</p>
 <ul>
   <li><b>最近開いた楽譜：</b>もう一度開けるよう、最近開いた楽譜を最大 10 曲まで、読み取った音符（MusicXML のテキスト）・タイトル・ファイル名・テンポ・移調の設定を保存します。写真・画像・PDF そのものは保存しません。「履歴を消去」で消せます。</li>
-  <li><b>アプリのファイルと読み取りエンジン：</b>すぐに起動でき、オフラインでも使えるよう、開いた本サイトのページと読み取りエンジン（約 130MB）を保存します。</li>
+  <li><b>アプリのファイルと読み取りエンジン：</b>すぐに起動できるよう、開いた本サイトのページと読み取りエンジン（約 130MB）を保存します。</li>
 </ul>
 <p>消したいときは、ブラウザの設定でこのサイト（ktkwmr.com）のデータ（サイトデータ・Cookie・ストレージ）を削除してください。</p>
 
@@ -212,7 +212,7 @@ export default {
 <p>다음 데이터를 여러분의 기기의 브라우저 안에 저장합니다. 운영자에게 보내지지 않습니다.</p>
 <ul>
   <li><b>최근 악보:</b> 다시 열 수 있도록 최근에 연 악보를 최대 10곡까지, 읽은 음표(MusicXML 텍스트)·제목·파일 이름·템포·조옮김 설정을 저장합니다. 사진·이미지·PDF 자체는 저장하지 않습니다. “기록 지우기”로 지울 수 있습니다.</li>
-  <li><b>앱 파일과 인식 엔진:</b> 빨리 시작되고 오프라인에서도 쓸 수 있도록, 연 이 사이트의 페이지와 인식 엔진(약 130MB)을 저장합니다.</li>
+  <li><b>앱 파일과 인식 엔진:</b> 빨리 시작되도록, 연 이 사이트의 페이지와 인식 엔진(약 130MB)을 저장합니다.</li>
 </ul>
 <p>지우려면 브라우저 설정에서 이 사이트(ktkwmr.com)의 데이터(사이트 데이터·쿠키·저장소)를 삭제하세요.</p>
 

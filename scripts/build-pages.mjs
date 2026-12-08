@@ -114,10 +114,16 @@ const alternates = (paths) =>
   ].join("\n");
 const urlEntries = [
   APP_PATH,
-  ...[...pages, ...infoPages].map((p) => Object.fromEntries(LANGS.map((l) => [l, pagePath(l, p.slug)]))),
+  ...[...pages, ...infoPages].filter((p) => !p.sharedWith).map((p) => Object.fromEntries(LANGS.map((l) => [l, pagePath(l, p.slug)]))),
 ]
   .flatMap((paths) =>
     Object.values(paths).map((loc) => `  <url>\n    <loc>${ORIGIN}${loc}</loc>\n${alternates(paths)}\n  </url>`)
+  )
+  // Articles shared with Sheet Music Player: only the languages whose canonical URL is this app's own (no alternates)
+  .concat(
+    pages
+      .filter((p) => p.sharedWith)
+      .flatMap((p) => LANGS.filter((l) => !p.sharedWith.paths[l]).map((l) => `  <url>\n    <loc>${ORIGIN}${pagePath(l, p.slug)}</loc>\n  </url>`))
   )
   .join("\n");
 outputs.set(

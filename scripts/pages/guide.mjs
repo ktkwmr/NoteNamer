@@ -29,7 +29,7 @@ export default {
 <h2 id="need">What you need</h2>
 <ul>
   <li><b>An iPhone with Safari (iOS 27.2 or later), an Android phone with Chrome (137 or later), or a computer with Chrome or Edge (137 or later).</b> The reading engine needs a browser feature called JavaScript Promise Integration (JSPI); browsers without it show a message instead. Newer Firefox (153+) and Safari on a Mac or iPad (27+) also have it, but are untested.</li>
-  <li><b>An internet connection the first time you read a photo.</b> The app downloads its reading engine once (about 130 MB) and keeps it in the browser. After that it also works offline.</li>
+  <li><b>An internet connection the first time you read a photo.</b> The app downloads its reading engine once (about 130 MB) and keeps it in the browser. After that it starts right away.</li>
   <li><b>Printed sheet music</b> in standard notation. Handwritten music and tablature are not supported.</li>
 </ul>
 <p>The app is free and needs no account. The notes are read inside your browser, so your sheet music is never uploaded.</p>
@@ -130,7 +130,7 @@ ${image("page-en.webp", 700, 990, "An A4 page: the title Ode to Joy, the score o
 <h2 id="need">必要なもの</h2>
 <ul>
   <li><b>iPhone の Safari（iOS 27.2 以降）、Android の Chrome（137 以降）、または PC の Chrome・Edge（137 以降）。</b>読み取りエンジンには JavaScript Promise Integration（JSPI）というブラウザの機能が必要で、ないブラウザでは案内を表示します。新しい Firefox（153 以降）・Mac や iPad の Safari（27 以降）にもこの機能はありますが、動作は確認していません。</li>
-  <li><b>初めて写真を読み取るときだけインターネット接続。</b>読み取りエンジン（約 130MB）を 1 回だけダウンロードしてブラウザに保存します。次からはオフラインでも使えます。</li>
+  <li><b>初めて写真を読み取るときだけインターネット接続。</b>読み取りエンジン（約 130MB）を 1 回だけダウンロードしてブラウザに保存します。次からはすぐに始まります。</li>
   <li><b>印刷された五線譜。</b>手書きの楽譜とタブ譜には対応していません。</li>
 </ul>
 <p>無料で、登録も要りません。読み取りはブラウザの中で行うので、楽譜がアップロードされることはありません。</p>
@@ -231,7 +231,7 @@ ${image("page-ja.webp", 700, 990, "A4 のページ。タイトル「歓喜の歌
 <h2 id="need">필요한 것</h2>
 <ul>
   <li><b>iPhone의 Safari(iOS 27.2 이상), Android의 Chrome(137 이상), 또는 컴퓨터의 Chrome·Edge(137 이상).</b> 인식 엔진에는 JavaScript Promise Integration(JSPI)이라는 브라우저 기능이 필요하며, 이 기능이 없는 브라우저에서는 안내가 나옵니다. 새 Firefox(153 이상)와 Mac·iPad의 Safari(27 이상)에도 이 기능이 있지만 동작은 확인하지 않았습니다.</li>
-  <li><b>처음 사진을 읽을 때만 인터넷 연결.</b> 인식 엔진(약 130MB)을 한 번만 내려받아 브라우저에 저장합니다. 그다음부터는 오프라인에서도 쓸 수 있습니다.</li>
+  <li><b>처음 사진을 읽을 때만 인터넷 연결.</b> 인식 엔진(약 130MB)을 한 번만 내려받아 브라우저에 저장합니다. 그다음부터는 바로 시작됩니다.</li>
   <li><b>인쇄된 오선 악보.</b> 손으로 쓴 악보와 타브 악보는 지원하지 않습니다.</li>
 </ul>
 <p>무료이며 회원 가입도 필요 없습니다. 악보는 브라우저 안에서 읽으므로 업로드되지 않습니다.</p>

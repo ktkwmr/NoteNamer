@@ -56,6 +56,8 @@ check(R.perspective.match === 100 && R.small.match === 100, "perspective / small
 
 export default {
   slug: "photo-tips",
+  // The same article as Sheet Music Player's (see sharedWith in layout.mjs). Only Korean is Note Namer's own.
+  sharedWith: { app: "Sheet Music Player", paths: { en: "/sheetmusicplayer/photo-tips/", ja: "/sheetmusicplayer/ja/photo-tips/" } },
   published: "2026-10-24",
   en: {
     title: "How to Photograph or Scan Sheet Music for Better Recognition",
