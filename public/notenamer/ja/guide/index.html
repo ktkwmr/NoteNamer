@@ -35,6 +35,7 @@
     "url": "https://ktkwmr.com/notenamer/ja/guide/",
     "inLanguage": "ja",
     "datePublished": "2026-11-08",
+    "dateModified": "2026-12-08",
     "author": {
       "@type": "Person",
       "name": "ktkwmr",
@@ -88,6 +89,7 @@
 
     main { max-width: 760px; margin: 0 auto; padding: 40px 16px 24px; }
     h1 { margin: 0 0 12px; font-size: 30px; line-height: 1.35; letter-spacing: -0.01em; }
+    .byline { margin: 0 0 20px; color: var(--subtle); font-size: 13px; line-height: 1.6; }
     .lead { margin: 0 0 32px; color: var(--muted); font-size: 17px; }
     h2 { margin: 48px 0 12px; padding-top: 8px; font-size: 22px; line-height: 1.4; }
     h3 { margin: 32px 0 8px; font-size: 18px; line-height: 1.5; }
@@ -198,6 +200,7 @@
   <main>
     <article>
       <h1>楽譜にドレミを振る方法（使い方ガイド）</h1>
+      <p class="byline">編集・確認：<a href="/ja/about/">ktkwmr</a>（歌・ギター・作曲をするソフトウェアエンジニア） · 更新日：<time datetime="2026-12-08">2026年12月8日</time></p>
 <p class="lead">Note Namer は、印刷された楽譜の写真・画像・PDF を読み取って、すべての音符の下に音名（ドレミ・C D E・Do Re Mi・도레미）を書くアプリです。調号や臨時記号の ♯・♭ も反映します。練習用に印刷したり、楽譜を読むのが苦手な人に送ったりできます。このガイドでは、画面を見ながら順に使い方を説明します。</p>
 
 <nav class="toc" aria-label="目次"><b>目次</b><ol>
@@ -241,7 +244,7 @@
   <a href="/notenamer/guide/img/app-list-ja.webp"><img src="/notenamer/guide/img/app-list-ja.webp" width="1280" height="800" alt="読み取るファイルの一覧。1・2 の番号が付いた 2 枚の写真に、それぞれ削除ボタンとハンドルがあり、その下に「楽譜を読み取る」ボタンがある" loading="lazy" decoding="async"></a>
   <figcaption>読み取るファイルが順番に並びます。ハンドル（≡）をドラッグすると順番を変えられます。</figcaption>
 </figure>
-<p>写真の撮り方で結果が変わります。<a href="/notenamer/ja/photo-tips/">楽譜をきれいに読み取る撮り方のコツ</a>もご覧ください。</p>
+<p>写真の撮り方で結果が変わります。<a href="/sheetmusicplayer/ja/photo-tips/">楽譜をきれいに読み取る撮り方のコツ</a>もご覧ください。</p>
 
 <h2 id="read">3. 読み取りを待つ</h2>
 <figure class="shot">
@@ -272,7 +275,7 @@
   <a href="/notenamer/guide/img/app-edit-ja.webp"><img src="/notenamer/guide/img/app-edit-ja.webp" width="1280" height="800" alt="編集画面。上段の音符が黒い四角でピアノロールに並び、4 小節目が「!」付きで色づけされている" loading="lazy" decoding="async"></a>
   <figcaption>編集画面。拍の合計が合わなかった小節には「!」が付きます。</figcaption>
 </figure>
-<p><b>編集</b>に切り替えると、音符がピアノロールの上の四角で表示されます。上下が音の高さ、左右が時間です。四角をドラッグで移動、右端をドラッグで長さを変更、空いている所をクリックで追加、右クリック（または <kbd>Delete</kbd>）で削除できます。<b>!</b> の付いた小節は、読み取ったときに拍の数が合わなかった小節なので、そこから確かめてください。<b>楽譜</b>に戻ると、直した内容で五線譜と音名を描き直します。<a href="/notenamer/ja/fix-errors/">読み取りミスの見つけ方と直し方</a>もご覧ください。</p>
+<p><b>編集</b>に切り替えると、音符がピアノロールの上の四角で表示されます。上下が音の高さ、左右が時間です。四角をドラッグで移動、右端をドラッグで長さを変更、空いている所をクリックで追加、右クリック（または <kbd>Delete</kbd>）で削除できます。<b>!</b> の付いた小節は、読み取ったときに拍の数が合わなかった小節なので、そこから確かめてください。<b>楽譜</b>に戻ると、直した内容で五線譜と音名を描き直します。<a href="/sheetmusicplayer/ja/fix-errors/">読み取りミスの見つけ方と直し方</a>もご覧ください。</p>
 
 <h2 id="transpose">7. 移調する</h2>
 <figure class="shot">
@@ -309,7 +312,7 @@
 <tr><th scope="row">「このブラウザでは読み取りエンジンを動かせません」</th><td>iPhone を iOS 27.2 以降に更新して Safari で開くか、Android か PC の最新の Chrome（PC は Edge も可）で開いてください。</td></tr>
 <tr><th scope="row">「五線や音符が見つかりませんでした」</th><td>ページ全体が入り、画面の大部分を楽譜が占める、はっきりした写真かスキャンでお試しください。</td></tr>
 <tr><th scope="row">「ブラウザのメモリが足りなくなりました」</th><td>ほかのタブを閉じるか、一度に読むページを減らしてください。</td></tr>
-<tr><th scope="row">音名がどれも ♯・♭ の分だけずれている</th><td>調号を読み違えた可能性があります。最初の段を元の楽譜と見比べてください（<a href="/notenamer/ja/fix-errors/">読み取りミスの直し方</a>）。</td></tr>
+<tr><th scope="row">音名がどれも ♯・♭ の分だけずれている</th><td>調号を読み違えた可能性があります。最初の段を元の楽譜と見比べてください（<a href="/sheetmusicplayer/ja/fix-errors/">読み取りミスの直し方</a>）。</td></tr>
 <tr><th scope="row">「共有」で画像が送れない</th><td>もう一度「共有」を押してください。リンクしか共有できないブラウザでは、画像はダウンロードフォルダに保存されます。</td></tr>
 </tbody>
 </table>
@@ -332,14 +335,14 @@
           <li><a href="/notenamer/ja/reading-notes/">五線譜の音の読み方</a></li>
           <li><a href="/notenamer/ja/sharps-and-flats/">♯・♭と調号の読み方</a></li>
           <li><a href="/notenamer/ja/faq/">よくある質問</a></li>
-          <li><a href="/notenamer/ja/photo-tips/">楽譜の撮り方のコツ</a></li>
-          <li><a href="/notenamer/ja/fix-errors/">読み取りミスの直し方</a></li>
+          <li><a href="/sheetmusicplayer/ja/photo-tips/">楽譜の撮り方のコツ</a></li>
+          <li><a href="/sheetmusicplayer/ja/fix-errors/">読み取りミスの直し方</a></li>
         </ul>
       </nav>
       <p class="meta">
         <span>Note Namer · © 2026 ktkwmr</span>
-        <a href="/notenamer/ja/about/">運営者情報</a>
-        <a href="/notenamer/ja/privacy/">プライバシーポリシー</a>
+        <a href="/ja/about/">運営者情報</a>
+        <a href="/ja/privacy/#notenamer">プライバシーポリシー</a>
         <a href="#" class="cookie-settings">Cookie の設定</a>
         <a href="https://github.com/ktkwmr/NoteNamer" rel="noopener">GitHub のソースコード</a>
         <a href="https://github.com/ktkwmr/NoteNamer/issues" rel="noopener">ご意見・ご質問</a>

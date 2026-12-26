@@ -45,7 +45,9 @@ export function image(file, w, h, alt, caption, cls = "shot") {
 }
 
 // Link to another article in the same language
-export const link = (lang, slug, text) => `<a href="${pagePath(lang, slug)}">${text}</a>`;
+// photo-tips and fix-errors are Sheet Music Player's articles in English and Japanese (same reading engine and editor)
+const ELSEWHERE = { "photo-tips": { en: "/sheetmusicplayer/photo-tips/", ja: "/sheetmusicplayer/ja/photo-tips/" }, "fix-errors": { en: "/sheetmusicplayer/fix-errors/", ja: "/sheetmusicplayer/ja/fix-errors/" } };
+export const link = (lang, slug, text) => `<a href="${(ELSEWHERE[slug] || {})[lang] || pagePath(lang, slug)}">${text}</a>`;
 
 // <pre> block: the text is used as it is (no indentation from the template literal)
 export const pre = (text) => `<pre><code>${escapeHtml(text.replace(/^\n+|\s+$/g, ""))}</code></pre>`;
