@@ -87,8 +87,8 @@ file / photo ──► page canvas (PDF.js for PDF) ──► RGBA pixels
 - サイトは Cloudflare で配信しており、運用・セキュリティのために標準的なアクセスログ（IP アドレス、日時、アクセスしたページやファイル）が記録されます。閲覧数は Cookie を使わない Cloudflare Web Analytics で集計しています。
 - Cookie のバナーで「すべて同意」を選んだ場合に限り、Google アナリティクス（Cloudflare Zaraz 経由。Cloudflare のサーバーから IP アドレスの末尾を削って送信）でアプリの使われ方（見たページと時間、押したボタンと変えた設定、再生した時間、読み取ったファイルの種類・数・結果）を記録します。楽譜のタイトル・ファイル名・内容は送りません。選択はページ下の「Cookie の設定」から変えられます。
 
-The same notice is shown in the app under ⚙ → **Privacy**. The full privacy policy is at `/notenamer/privacy/` (Japanese: `/notenamer/ja/privacy/`), and the operator information is at `/notenamer/about/`.
-アプリ内の ⚙ → **プライバシー** でも同じ内容を表示しています。プライバシーポリシーは `/notenamer/ja/privacy/`、運営者情報は `/notenamer/ja/about/` にあります。
+The same notice is shown in the app under ⚙ → **Privacy**. The full privacy policy is at `https://ktkwmr.com/privacy/#notenamer` (Japanese: `https://ktkwmr.com/ja/privacy/#notenamer`), and the operator information is at `https://ktkwmr.com/about/`.
+アプリ内の ⚙ → **プライバシー** でも同じ内容を表示しています。プライバシーポリシーは `https://ktkwmr.com/ja/privacy/#notenamer`、運営者情報は `https://ktkwmr.com/ja/about/` にあります。
 
 ## Project structure / 構成
 

@@ -35,6 +35,7 @@
     "url": "https://ktkwmr.com/notenamer/guide/",
     "inLanguage": "en",
     "datePublished": "2026-11-08",
+    "dateModified": "2026-12-08",
     "author": {
       "@type": "Person",
       "name": "ktkwmr",
@@ -88,6 +89,7 @@
 
     main { max-width: 760px; margin: 0 auto; padding: 40px 16px 24px; }
     h1 { margin: 0 0 12px; font-size: 30px; line-height: 1.35; letter-spacing: -0.01em; }
+    .byline { margin: 0 0 20px; color: var(--subtle); font-size: 13px; line-height: 1.6; }
     .lead { margin: 0 0 32px; color: var(--muted); font-size: 17px; }
     h2 { margin: 48px 0 12px; padding-top: 8px; font-size: 22px; line-height: 1.4; }
     h3 { margin: 32px 0 8px; font-size: 18px; line-height: 1.5; }
@@ -198,6 +200,7 @@
   <main>
     <article>
       <h1>How to add note names to sheet music from a photo</h1>
+      <p class="byline">Edited and checked by <a href="/about/">ktkwmr</a>, a software engineer who sings, plays guitar, and writes songs · Updated <time datetime="2026-12-08">December 8, 2026</time></p>
 <p class="lead">Note Namer reads printed sheet music from a photo, an image, or a PDF and writes the name of every note under it: C D E, Do Re Mi, ドレミ, or 도레미, with the sharps and flats of the key signature. Print the page for practice, or send it to someone who is learning to read music. This guide walks through each step with screenshots.</p>
 
 <nav class="toc" aria-label="Contents"><b>Contents</b><ol>
@@ -241,7 +244,7 @@
   <a href="/notenamer/guide/img/app-list-en.webp"><img src="/notenamer/guide/img/app-list-en.webp" width="1280" height="800" alt="The list of files to read: two photos numbered 1 and 2, each with a delete button and a handle, and the Read the score button" loading="lazy" decoding="async"></a>
   <figcaption>The files to read, in order. Drag the handle (≡) to change the order.</figcaption>
 </figure>
-<p>How you take the photo makes a difference. See <a href="/notenamer/photo-tips/">how to photograph sheet music for better results</a>.</p>
+<p>How you take the photo makes a difference. See <a href="/sheetmusicplayer/photo-tips/">how to photograph sheet music for better results</a>.</p>
 
 <h2 id="read">3. Wait for the reading</h2>
 <figure class="shot">
@@ -272,7 +275,7 @@
   <a href="/notenamer/guide/img/app-edit-en.webp"><img src="/notenamer/guide/img/app-edit-en.webp" width="1280" height="800" alt="The editor: a piano roll with the notes of the upper staff as black boxes and measure 4 highlighted with an exclamation mark" loading="lazy" decoding="async"></a>
   <figcaption>The editor. Measures whose beats did not add up are marked with “!”.</figcaption>
 </figure>
-<p>Switch to <b>Edit</b> to see the notes as boxes on a piano roll: up and down is the pitch, left to right is time. Drag a box to move it, drag its right edge to change its length, click an empty spot to add a note, and right-click (or press <kbd>Delete</kbd>) to remove one. Measures marked <b>!</b> had too many or too few beats when they were read, so start with those. Switch back to <b>Score</b>: the staff and the names are drawn again with your changes. See <a href="/notenamer/fix-errors/">how to fix reading mistakes</a>.</p>
+<p>Switch to <b>Edit</b> to see the notes as boxes on a piano roll: up and down is the pitch, left to right is time. Drag a box to move it, drag its right edge to change its length, click an empty spot to add a note, and right-click (or press <kbd>Delete</kbd>) to remove one. Measures marked <b>!</b> had too many or too few beats when they were read, so start with those. Switch back to <b>Score</b>: the staff and the names are drawn again with your changes. See <a href="/sheetmusicplayer/fix-errors/">how to fix reading mistakes</a>.</p>
 
 <h2 id="transpose">7. Transpose</h2>
 <figure class="shot">
@@ -309,7 +312,7 @@
 <tr><th scope="row">“This browser cannot run the reading engine”</th><td>Update your iPhone to iOS 27.2 or later and use Safari, or use the latest Chrome on Android or Chrome or Edge on a computer.</td></tr>
 <tr><th scope="row">“No staves or notes were found”</th><td>Use a sharper photo or a scan, with the whole page in the frame and the page filling most of it.</td></tr>
 <tr><th scope="row">“The browser ran out of memory”</th><td>Close other tabs, or read fewer pages at a time.</td></tr>
-<tr><th scope="row">All the names are a sharp or flat off</th><td>The key signature may have been read wrong. Compare the first line with the paper (see <a href="/notenamer/fix-errors/">how to fix reading mistakes</a>).</td></tr>
+<tr><th scope="row">All the names are a sharp or flat off</th><td>The key signature may have been read wrong. Compare the first line with the paper (see <a href="/sheetmusicplayer/fix-errors/">how to fix reading mistakes</a>).</td></tr>
 <tr><th scope="row">Share does not send the images</th><td>Press Share again. Some browsers can share only the link; the images are then saved to your downloads.</td></tr>
 </tbody>
 </table>
@@ -332,14 +335,14 @@
           <li><a href="/notenamer/reading-notes/">Reading notes on the staff</a></li>
           <li><a href="/notenamer/sharps-and-flats/">Sharps, flats, and key signatures</a></li>
           <li><a href="/notenamer/faq/">FAQ</a></li>
-          <li><a href="/notenamer/photo-tips/">Photo tips for sheet music</a></li>
-          <li><a href="/notenamer/fix-errors/">Fixing reading mistakes</a></li>
+          <li><a href="/sheetmusicplayer/photo-tips/">Photo tips for sheet music</a></li>
+          <li><a href="/sheetmusicplayer/fix-errors/">Fixing reading mistakes</a></li>
         </ul>
       </nav>
       <p class="meta">
         <span>Note Namer · © 2026 ktkwmr</span>
-        <a href="/notenamer/about/">About this site</a>
-        <a href="/notenamer/privacy/">Privacy policy</a>
+        <a href="/about/">About</a>
+        <a href="/privacy/#notenamer">Privacy policy</a>
         <a href="#" class="cookie-settings">Cookie settings</a>
         <a href="https://github.com/ktkwmr/NoteNamer" rel="noopener">Source code on GitHub</a>
         <a href="https://github.com/ktkwmr/NoteNamer/issues" rel="noopener">Feedback</a>

@@ -89,6 +89,7 @@ const KO = {
 
 export default {
   slug: "note-name-chart",
+  modified: "2026-12-08",
   published: "2026-11-08",
   en: {
     title: "Note Names in Different Languages: C D E, Do Re Mi, German H, До Ре Ми, 1 2 3 (Chart)",

@@ -22,6 +22,7 @@ ${r(L.bSpaces, BASS_SPACES)}
 
 export default {
   slug: "reading-notes",
+  modified: "2026-12-08",
   published: "2026-11-08",
   en: {
     title: "How to Read Notes on the Staff: Treble and Bass Clef (with Pictures)",

@@ -87,3 +87,10 @@ guide・faq・note-name-chart・reading-notes から「どれみ（ひらがな�
 1. 直す点があれば Claude に伝える（Claude が直して PR を更新 → もう一度確認）。
 2. 問題なければ「マージして」と伝える。マージ後、本番に反映されたかを Claude が確かめる。
 3. 公開後、Search Console と Bing Webmaster Tools（Sitemaps）でサイトマップを再送信する。
+
+## 2026-12-26 重複する記事の統合
+
+| 記事 | 変えたこと | 確認してほしい点 |
+|---|---|---|
+| faq | 「読み取りの時間」「読める楽譜」「複数ページ」の 3 問（英日）を 1 問にまとめ、詳しくは Sheet Music Player の FAQ へ | まとめた答えで足りるか |
+| photo-tips・fix-errors | 英日は廃止し、Sheet Music Player の記事へ転送（韓国語は残す） |  |

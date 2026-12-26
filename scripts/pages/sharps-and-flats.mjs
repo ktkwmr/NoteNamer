@@ -40,6 +40,7 @@ ${rows.join("\n")}
 
 export default {
   slug: "sharps-and-flats",
+  modified: "2026-12-08",
   published: "2026-11-08",
   en: {
     title: "Sharps, Flats, and Key Signatures: How to Name the Notes",
