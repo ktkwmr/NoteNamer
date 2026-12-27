@@ -3,6 +3,7 @@ import { shot, image, link, MAX_FILES } from "./parts.mjs";
 
 export default {
   slug: "guide",
+  modified: "2026-12-08",
   published: "2026-11-08",
   en: {
     title: "How to Add Note Names (C D E, Do Re Mi) to Sheet Music from a Photo",

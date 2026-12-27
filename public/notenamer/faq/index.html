@@ -59,26 +59,10 @@
       },
       {
         "@type": "Question",
-        "name": "How long does reading take?",
+        "name": "How long does reading take, and which scores can it read?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Roughly 10 to 60 seconds per page, depending on the device and the number of staves. The first time, the app also downloads its reading engine (about 130 MB) once; after that it starts right away."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What kind of sheet music can it read?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Printed music in standard notation: a single melody or a piano score on two staves (grand staff) works best. Images (JPEG, PNG, WebP, …) and PDFs can be read, up to 12 files at a time as one score. Handwritten music, tablature, and chord charts without notes cannot be read. Scores with many staves take longer and contain more mistakes."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How do I read a piece with several pages?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Add the photos (or PDFs) to the list one after another, up to 12 files, check the order (drag the handle to change it), and press “Read the score”: the pages are read in order and joined into one score. The pages of a PDF are read in order, and a photo of two facing pages is split and read left page first. Reading takes about a minute per page; with many pages the browser may run out of memory, especially on a phone. Then read fewer pages at a time."
+          "text": "About 10 to 60 seconds a page, plus a one-time download of the reading engine (about 130 MB). It reads printed staff notation from photos, images, and PDFs, up to 12 files at a time as one score; handwriting and tab are not read. Note Namer uses the same reading engine as Sheet Music Player, so the details, including scores with several pages, are in its FAQ."
         }
       },
       {
@@ -183,6 +167,7 @@
 
     main { max-width: 760px; margin: 0 auto; padding: 40px 16px 24px; }
     h1 { margin: 0 0 12px; font-size: 30px; line-height: 1.35; letter-spacing: -0.01em; }
+    .byline { margin: 0 0 20px; color: var(--subtle); font-size: 13px; line-height: 1.6; }
     .lead { margin: 0 0 32px; color: var(--muted); font-size: 17px; }
     h2 { margin: 48px 0 12px; padding-top: 8px; font-size: 22px; line-height: 1.4; }
     h3 { margin: 32px 0 8px; font-size: 18px; line-height: 1.5; }
@@ -293,6 +278,7 @@
   <main>
     <article>
       <h1>Frequently asked questions</h1>
+      <p class="byline">Edited and checked by <a href="/about/">ktkwmr</a>, a software engineer who sings, plays guitar, and writes songs · Updated <time datetime="2026-12-26">December 26, 2026</time></p>
 <p class="lead">Common questions about adding note names to sheet music with this app. For the steps, see the <a href="/notenamer/guide/">guide</a>.</p>
 <dl class="faq">
 <dt id="phone">Can I use it on a phone, an iPad, Safari, or Firefox?</dt>
@@ -300,15 +286,11 @@
 <dt id="free">Is it free? Do I need an account?</dt>
 <dd><p>It is free, with no account and no sign-up. The app shows ads (Google AdSense).</p></dd>
 <dt id="upload">Is my sheet music uploaded anywhere?</dt>
-<dd><p>No. The photo, image, or PDF is read inside your browser and is never sent to a server. Photos taken with the camera are not saved. Only the notes of the last 10 scores you opened (as MusicXML), with their titles, tempo, and transposition, are kept in the browser so you can open them again. See the <a href="/notenamer/privacy/">privacy policy</a>.</p></dd>
-<dt id="time">How long does reading take?</dt>
-<dd><p>Roughly 10 to 60 seconds per page, depending on the device and the number of staves. The first time, the app also downloads its reading engine (about 130 MB) once; after that it starts right away.</p></dd>
-<dt id="what">What kind of sheet music can it read?</dt>
-<dd><p>Printed music in standard notation: a single melody or a piano score on two staves (grand staff) works best. Images (JPEG, PNG, WebP, …) and PDFs can be read, up to 12 files at a time as one score. Handwritten music, tablature, and chord charts without notes cannot be read. Scores with many staves take longer and contain more mistakes.</p></dd>
-<dt id="pages">How do I read a piece with several pages?</dt>
-<dd><p>Add the photos (or PDFs) to the list one after another, up to 12 files, check the order (drag the handle to change it), and press “Read the score”: the pages are read in order and joined into one score. The pages of a PDF are read in order, and a photo of two facing pages is split and read left page first. Reading takes about a minute per page; with many pages the browser may run out of memory, especially on a phone. Then read fewer pages at a time.</p></dd>
+<dd><p>No. The photo, image, or PDF is read inside your browser and is never sent to a server. Photos taken with the camera are not saved. Only the notes of the last 10 scores you opened (as MusicXML), with their titles, tempo, and transposition, are kept in the browser so you can open them again. See the <a href="/privacy/#notenamer">privacy policy</a>.</p></dd>
+<dt id="reading">How long does reading take, and which scores can it read?</dt>
+<dd><p>About 10 to 60 seconds a page, plus a one-time download of the reading engine (about 130 MB). It reads printed staff notation from photos, images, and PDFs, up to 12 files at a time as one score; handwriting and tab are not read. Note Namer uses the same reading engine as Sheet Music Player, so the details, including scores with several pages, are in <a href="/sheetmusicplayer/faq/">its FAQ</a>.</p></dd>
 <dt id="wrong">Some notes are wrong. How do I fix them?</dt>
-<dd><p>Switch to Edit and drag the notes to the right pitch and length, add missing ones, or delete extra ones. Measures marked “!” did not add up when they were read, so check those first. Many mistakes go away with a sharper, straighter photo. See <a href="/notenamer/fix-errors/">how to fix reading mistakes</a> and <a href="/notenamer/photo-tips/">photo tips</a>.</p></dd>
+<dd><p>Switch to Edit and drag the notes to the right pitch and length, add missing ones, or delete extra ones. Measures marked “!” did not add up when they were read, so check those first. Many mistakes go away with a sharper, straighter photo. See <a href="/sheetmusicplayer/fix-errors/">how to fix reading mistakes</a> and <a href="/sheetmusicplayer/photo-tips/">photo tips</a>.</p></dd>
 <dt id="keysig">Are the sharps and flats of the key signature included?</dt>
 <dd><p>Yes. Each name includes the key signature, the accidentals earlier in the measure, and ties over the bar line: in G major every F is named F♯. When you transpose, the names follow the new key. If the key signature itself was read wrong, every name changes with it, so compare the first line with the paper. See <a href="/notenamer/sharps-and-flats/">sharps, flats, and key signatures</a>.</p></dd>
 <dt id="systems">Which note names can it write?</dt>
@@ -341,14 +323,14 @@
           <li><a href="/notenamer/reading-notes/">Reading notes on the staff</a></li>
           <li><a href="/notenamer/sharps-and-flats/">Sharps, flats, and key signatures</a></li>
           <li><a href="/notenamer/faq/" aria-current="page">FAQ</a></li>
-          <li><a href="/notenamer/photo-tips/">Photo tips for sheet music</a></li>
-          <li><a href="/notenamer/fix-errors/">Fixing reading mistakes</a></li>
+          <li><a href="/sheetmusicplayer/photo-tips/">Photo tips for sheet music</a></li>
+          <li><a href="/sheetmusicplayer/fix-errors/">Fixing reading mistakes</a></li>
         </ul>
       </nav>
       <p class="meta">
         <span>Note Namer · © 2026 ktkwmr</span>
-        <a href="/notenamer/about/">About this site</a>
-        <a href="/notenamer/privacy/">Privacy policy</a>
+        <a href="/about/">About</a>
+        <a href="/privacy/#notenamer">Privacy policy</a>
         <a href="#" class="cookie-settings">Cookie settings</a>
         <a href="https://github.com/ktkwmr/NoteNamer" rel="noopener">Source code on GitHub</a>
         <a href="https://github.com/ktkwmr/NoteNamer/issues" rel="noopener">Feedback</a>

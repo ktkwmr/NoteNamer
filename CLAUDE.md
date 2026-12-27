@@ -71,14 +71,16 @@
 - 楽譜を開いていないとき（初回・クリアのあと）は、見本 `sample/ode-to-joy.musicxml`（日本語ページは `-ja`、韓国語ページは `-ko`）を表示する（`showSample`）。エンジンはダウンロードしない。`state.sample` の間は保存しない（`saveState` が何もしない。最近の楽譜にも入らない）、「クリア」は押せない。ファイルを開くと入れ替わる。
 - 印刷・画像・共有（`export-pages.mjs`）: 画面とは別の OSMD を `pageFormat: "A4_P"`（`PAGE_ZOOM` 0.8、余白を詰める）で描き、ページごとの SVG の下にタイトル・ページ番号・「Note Namer で作成」（`prefs.credit` で消せる）を入れる。印刷は `#printArea` にページを入れ、`html.printing` の間だけそれ以外を隠す。PNG は SVG をキャンバスに 2 倍で描く。共有は Web Share でページの画像を送る（画像づくりのあいだにブラウザのタップの有効期限が切れたときは、作った画像を `pagesCache` に残して「もう一度押して」と出す）。MusicXML の保存は音名を歌詞として入れた版。
 - 利用状況の計測（Cloudflare Zaraz → GA4、同意バナーで同意した人だけ。ベースライン §17）: `usage-events.js`（ベースラインの雛形のコピー。タップ `nn_tap`・設定の変更 `nn_change`・滞在時間 `nn_engaged`）と、主な機能の `track()`（`index.html` の `addFilesNow()`・`openMusicXml()`・読み取り（Sheet Music Player の `smp_open`・`smp_read` と同じ）・再生・`printNow()`・`savePngs()`・`sharePngs()`・MusicXML の保存）。楽譜の内容（タイトル・ファイル名・音符・画像・エラーの本文）は送らない。イベントを足したら `docs/analytics.md` の表と GA4 のカスタム定義、送る内容を変えたらプライバシーの説明も直す。
-- 外部ホストを足したら `public/_headers` の CSP と、プライバシーの説明（`scripts/pages/privacy.mjs`、アプリ内の `privacy.body`、README）を同じ PR で直す。
+- 外部ホストを足したら `public/_headers` の CSP と、プライバシーの説明（アプリ内の `privacy.body`、README）を同じ PR で直し、`ktkwmr/ktkwmr.com` の `scripts/pages/app-notes.mjs`（ポリシーの元データ）を直す PR も出す。
 - トップページ（https://ktkwmr.com/）のアプリ一覧に、このアプリの名前・説明・特徴を載せる（`ktkwmr/ktkwmr.com` の `scripts/pages/home.mjs` の `APPS`。アイコンは `ICON`。`public/robots.txt` の `Sitemap:` 行も）。ガイド記事を追加・改名・削除したとき、アプリ名・説明・アイコンを変えたときは、`ktkwmr/ktkwmr.com` に `home.mjs` を直す PR を別に出す（ベースライン §2-16）。
 - アプリの下のフッター（`index.html` の `foot.guides`、英日韓）に記事の一覧を手で書いている（このアプリはアプリの下の説明に記事の一覧がないため。ベースライン §9-14）。記事を追加・改名・削除したら、ここも直す。
 - 記事（ガイド）は 7 本・英日韓（`scripts/pages/` の `guide`・`note-name-chart`・`reading-notes`・`sharps-and-flats`・`faq`・`photo-tips`・`fix-errors`、一覧は README）。音名の表は `note-names.mjs` から、調号の表は計算で作る。五線の図（`staff-*.webp`）と印刷ページ（`page-*.webp`）も `render-guide-images.mjs` が作る（五線の図は `--only sheet`、読み取りなし）。記事の追加・変更は PR のプレビューで人間が内容を確認してからマージする（ベースライン §10-7、`docs/article-review.md`）。
   - 記事の説明（ボタン名・手順・既定値）はアプリと合わせる。速度記号の表・既定のテンポ・一度に読み取れるファイル数（`MAX_FILES`）は `scripts/pages/parts.mjs` が `index.html` から読む。画面・文言・操作を変えたら、該当する記事と画面写真（`render-guide-images.mjs`）も直す。
-  - `photo-tips`・`fix-errors` は Sheet Music Player の同じ記事とほぼ同じ文章なので、英日は canonical を Sheet Music Player の記事にし、hreflang を出さず、sitemap から外している（`sharedWith`、`layout.mjs`。ドメイン内の重複が AdSense の「有用性の低いコンテンツ」の一因になるため。2026-12-08）。韓国語はこのアプリだけなので自分の URL のまま。どちらかの記事を大きく書き換えてこのアプリ固有の内容にしたら、`sharedWith` を外す。
+  - `photo-tips`・`fix-errors` の英日は Sheet Music Player の同じ記事に統合し、`_redirects` で転送している（2026-12-26。それまでは canonical だけだった）。このリポジトリにあるのは韓国語だけ（`langs`・`elsewhere`、`layout.mjs` の `urlIn()`、`parts.mjs` の `link()`）。FAQ の「読み取りの時間・読める楽譜・複数ページ」の英日も 1 問にまとめ、Sheet Music Player の FAQ へリンクする。
   - `photo-tips` の表は実測値（`photo-results.json`）から作る。測り直して結果が本文と合わなくなると `build-pages.mjs` が止まるので、本文を直す。
   - 見本の楽譜は「歓喜の歌」（パブリックドメイン、`render-guide-images.mjs` で生成）。著作権のある曲・楽譜の画像は使わない。
 - 作業はブランチ → PR → Cloudflare のプレビュービルド確認 → squash マージ。
 - 本番サイト・Cloudflare 管理画面・外部 CDN にはこの環境から届かないことが多い。確かめられなかったことは「未確認」と書き、ユーザーに確認手順を伝える。
 - 動作確認は `npx wrangler dev`（`_headers` が効く）＋ Playwright の Chromium で、テスト用の楽譜画像の読み取り → 表示 → 再生 → カーソルの移動と、MusicXML（.musicxml・.mxl）の読み込みまで通す。テスト用のブラウザプロファイルは使い回さない（Tesseract.js や Cache Storage に古いデータが残ると結果が変わる）。
+- 運営者情報とプライバシーポリシーは全アプリ共通の 1 ページ（`ktkwmr/ktkwmr.com` の `/about/`・`/privacy/`。2026-12-26 に統合）。このアプリの分は `/privacy/#notenamer` に出る。`/notenamer/about/`・`/notenamer/privacy/` は `public/_redirects` で転送する（韓国語の `ko/about/`・`ko/privacy/` だけはこのリポジトリに残っている。`langs: ['ko']`）。
+- 記事の内容を変えたら、そのページの `modified`（`scripts/pages/<slug>.mjs`）も直す。見出しの下の更新日、JSON-LD、sitemap の `lastmod` に出る。
