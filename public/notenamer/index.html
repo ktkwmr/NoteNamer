@@ -2647,7 +2647,7 @@
         const diag = audioDiag(reason);
         stop();
         showPlayMsg(audioFails >= 2 ? "st.audioStuck" : "st.nosound", diag, true);
-        track("nn_nosound", { reason: reason.split(":")[0], times: audioFails });
+        track("nosound", { reason: reason.split(":")[0], times: audioFails });
       }
       function stopToStart() {
         stop();

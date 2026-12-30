@@ -113,7 +113,7 @@ function insertLyric(note, lyric) {
 
 // Returns the score with a note name under every note.
 //  - The lyrics already in the score are removed, so only the names are shown
-//  - Rests, unpitched (percussion) notes, and notes that only continue a tie get no name
+//  - Rests, unpitched (percussion) notes, grace notes, and notes that only continue a tie get no name
 //  - The notes of a chord are stacked, the highest on top (lyric line 1, 2, …)
 export function addNoteNames(xml, system) {
   const doc = new DOMParser().parseFromString(xml, "application/xml");
@@ -134,6 +134,8 @@ export function addNoteNames(xml, system) {
         }
       }
       for (const group of groups) {
+        // A grace note gets no name: it stands so close to its main note that the display writes both in one place
+        if (group.notes.some((n) => kid(n, "grace"))) continue;
         const named = group.notes
           .filter((n) => kid(n, "pitch") && !kid(n, "rest") && !onlyTiedFrom(n))
           .sort((a, b) => height(kid(b, "pitch")) - height(kid(a, "pitch")));
