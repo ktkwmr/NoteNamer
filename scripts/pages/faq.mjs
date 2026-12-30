@@ -7,7 +7,7 @@ ${items.map((qa) => `<dt id="${qa.id}">${qa.q}</dt>\n<dd>${qa.a}</dd>`).join("\n
 
 const en = [
   { id: "phone", q: "Can I use it on a phone, an iPad, Safari, or Firefox?", a: `<p>The app is tested on Chrome and Edge 137 or later on a computer, Safari on iPhone (iOS 27.2), and Chrome on Android (137 or later). The reading engine needs a browser feature called JavaScript Promise Integration (JSPI). Browsers without it show a message instead. On an iPhone, update to iOS 27.2 or later. Firefox (153 or later) and Safari on a Mac or iPad (27 or later) have it too, but the app has not been tested on them yet, and older phones and tablets may not have enough memory for reading (about 2 GB). If it does not work, take the photo with your phone and open it on a computer.</p>` },
-  { id: "free", q: "Is it free? Do I need an account?", a: `<p>It is free, with no account and no sign-up. The app shows ads (Google AdSense).</p>` },
+  { id: "free", q: "Is it free? Do I need an account?", a: `<p>It is free, with no account and no sign-up. The app may show ads (Google AdSense).</p>` },
   { id: "upload", q: "Is my sheet music uploaded anywhere?", a: `<p>No. The photo, image, or PDF is read inside your browser and is never sent to a server. Photos taken with the camera are not saved. Only the notes of the last 10 scores you opened (as MusicXML), with their titles, tempo, and transposition, are kept in the browser so you can open them again. See the <a href="/privacy/#notenamer">privacy policy</a>.</p>` },
   { id: "reading", q: "How long does reading take, and which scores can it read?", a: `<p>About 10 to 60 seconds a page, plus a one-time download of the reading engine (about 130 MB). It reads printed staff notation from photos, images, and PDFs, up to ${MAX_FILES} files at a time as one score; handwriting and tab are not read. Note Namer uses the same reading engine as Sheet Music Player, so the details, including scores with several pages, are in <a href="/sheetmusicplayer/faq/">its FAQ</a>.</p>` },
   { id: "wrong", q: "Some notes are wrong. How do I fix them?", a: `<p>Switch to Edit and drag the notes to the right pitch and length, add missing ones, or delete extra ones. Measures marked “!” did not add up when they were read, so check those first. Many mistakes go away with a sharper, straighter photo. See ${link("en", "fix-errors", "how to fix reading mistakes")} and ${link("en", "photo-tips", "photo tips")}.</p>` },
@@ -22,7 +22,7 @@ const en = [
 
 const ja = [
   { id: "phone", q: "スマホや iPad、Safari、Firefox で使えますか？", a: `<p>動作を確認しているのは、PC の Chrome・Edge（137 以降）、iPhone の Safari（iOS 27.2）、Android の Chrome（137 以降）です。読み取りエンジンには JavaScript Promise Integration（JSPI）というブラウザの機能が必要で、この機能がないブラウザでは案内を表示します。iPhone は iOS 27.2 以降に更新してください。Firefox（153 以降）、Mac や iPad の Safari（27 以降）にもこの機能はありますが、これらでの動作はまだ確かめていません。また、古いスマホやタブレットは読み取りに必要なメモリ（約 2GB）が足りないことがあります。うまくいかないときは、写真をスマホで撮って PC で開いてください。</p>` },
-  { id: "free", q: "無料ですか？ 登録は必要ですか？", a: `<p>無料です。アカウント登録は要りません。アプリの画面に広告（Google AdSense）を表示します。</p>` },
+  { id: "free", q: "無料ですか？ 登録は必要ですか？", a: `<p>無料です。アカウント登録は要りません。アプリの画面に広告（Google AdSense）を表示することがあります。</p>` },
   { id: "upload", q: "楽譜はどこかにアップロードされますか？", a: `<p>されません。写真・画像・PDF はブラウザの中で読み取り、サーバーには送りません。カメラで撮った写真も保存しません。もう一度開けるよう、最近開いた 10 曲の音符（MusicXML）とタイトル・テンポ・移調の設定だけをブラウザに保存します。<a href="/ja/privacy/#notenamer">プライバシーポリシー</a>もご覧ください。</p>` },
   { id: "reading", q: "読み取りの時間と、読める楽譜を教えてください。", a: `<p>1 ページ 10〜60 秒ほどで、初回だけ読み取りエンジン（約 130MB）のダウンロードが入ります。印刷された五線譜を写真・画像・PDF から読み取り、一度に ${MAX_FILES} 個までのファイルを 1 つの楽譜にできます。手書きの楽譜とタブ譜は読めません。Sheet Music Player と同じ読み取りエンジンなので、複数ページの曲の読み方など詳しいことは<a href="/sheetmusicplayer/ja/faq/">そちらのよくある質問</a>にまとめています。</p>` },
   { id: "wrong", q: "音符が間違っています。どう直せばいいですか？", a: `<p>「編集」に切り替えて、音符をドラッグして正しい高さ・長さにしたり、足りない音符を追加したり、余分な音符を削除したりします。「!」の付いた小節は拍の合計が合わなかった小節なので、先に確かめてください。はっきりした、まっすぐな写真で撮り直すと減る間違いも多くあります。${link("ja", "fix-errors", "読み取りミスの直し方")}と${link("ja", "photo-tips", "撮り方のコツ")}をご覧ください。</p>` },
@@ -37,7 +37,7 @@ const ja = [
 
 const ko = [
   { id: "phone", q: "휴대폰이나 iPad, Safari, Firefox에서 쓸 수 있나요?", a: `<p>동작을 확인한 것은 컴퓨터의 Chrome·Edge(137 이상), iPhone의 Safari(iOS 27.2), Android의 Chrome(137 이상)입니다. 인식 엔진에는 JavaScript Promise Integration(JSPI)이라는 브라우저 기능이 필요하며, 이 기능이 없는 브라우저에서는 안내가 나옵니다. iPhone은 iOS 27.2 이상으로 업데이트해 주세요. Firefox(153 이상)와 Mac·iPad의 Safari(27 이상)에도 이 기능이 있지만, 아직 동작을 확인하지 않았습니다. 또 오래된 휴대폰이나 태블릿은 읽기에 필요한 메모리(약 2GB)가 모자랄 수 있습니다. 잘 안 되면 휴대폰으로 사진을 찍어 컴퓨터에서 열어 보세요.</p>` },
-  { id: "free", q: "무료인가요? 회원 가입이 필요한가요?", a: `<p>무료입니다. 회원 가입은 필요 없습니다. 앱 화면에 광고(Google AdSense)가 표시됩니다.</p>` },
+  { id: "free", q: "무료인가요? 회원 가입이 필요한가요?", a: `<p>무료입니다. 회원 가입은 필요 없습니다. 앱 화면에 광고(Google AdSense)가 표시될 수 있습니다.</p>` },
   { id: "upload", q: "악보가 어딘가에 업로드되나요?", a: `<p>아니요. 사진·이미지·PDF는 브라우저 안에서 읽으며 서버로 보내지 않습니다. 카메라로 찍은 사진도 저장하지 않습니다. 다시 열 수 있도록 최근에 연 10곡의 음표(MusicXML)와 제목·템포·조옮김 설정만 브라우저에 저장합니다. <a href="/notenamer/ko/privacy/">개인정보 처리방침</a>도 참고하세요.</p>` },
   { id: "time", q: "읽는 데 시간이 얼마나 걸리나요?", a: `<p>기기 성능과 보표 수에 따라 한 페이지에 10~60초쯤 걸립니다. 처음 한 번만 인식 엔진(약 130MB)을 내려받습니다. 두 번째부터는 바로 시작됩니다.</p>` },
   { id: "what", q: "어떤 악보를 읽을 수 있나요?", a: `<p>인쇄된 오선 악보입니다. 한 줄 선율 악보나 피아노의 큰보표(두 단)가 가장 잘 맞습니다. 이미지(JPEG·PNG·WebP 등)와 PDF를 읽을 수 있고, 한 번에 ${MAX_FILES}개까지의 파일을 하나의 악보로 읽을 수 있습니다. 손으로 쓴 악보, 타브 악보, 음표가 없는 코드 악보는 읽을 수 없습니다. 보표가 많은 악보는 시간이 오래 걸리고 틀리는 곳도 늘어납니다.</p>` },
@@ -54,7 +54,7 @@ const ko = [
 
 export default {
   slug: "faq",
-  modified: "2026-12-26",
+  modified: "2026-12-30",
   faq: true,
   published: "2026-10-24",
   en: {
